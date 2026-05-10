@@ -1,0 +1,83 @@
+.navbar-brand-image {
+    width: 198px !important;
+    height: 68.9px !important;
+    max-width: none !important;
+    max-height: none !important;
+    /* Logo SVG usa currentColor (preto via <img>); inverte para branco na sidebar */
+    filter: invert(1);
+}
+
+.navbar-brand {
+    padding: 1rem 0;
+}
+
+/* Botão primary customizado */
+.btn-primary {
+    background-color: oklch(0.596 0.145 163.225) !important;
+    border-color: oklch(0.596 0.145 163.225) !important;
+}
+
+.btn-primary:hover {
+    background-color: oklch(0.536 0.145 163.225) !important;
+    border-color: oklch(0.536 0.145 163.225) !important;
+}
+
+/* Flash Messages - Toast Style */
+.flash-container {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    z-index: 99999 !important;
+    max-width: 500px !important;
+    pointer-events: auto !important;
+}
+
+.flash-message {
+    margin-bottom: 10px;
+    padding: 15px 40px 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease-out;
+    position: relative;
+    word-break: break-word;
+    background-color: #fff;
+}
+
+.flash-message.success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.flash-message.info {
+    background-color: #cfe2ff;
+    border: 1px solid #b6d4fe;
+    color: #084298;
+}
+
+.flash-message .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.6;
+    line-height: 1;
+}
+
+.flash-message .close-btn:hover {
+    opacity: 1;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

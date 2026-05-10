@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="stylesheet" href="/admin/statics/css/tabler.min.css">
+  <link rel="stylesheet" href="/admin/statics/css/tabler-icons.min.css">
+  <link rel="stylesheet" href="/admin/statics/css/fontawesome.min.css">
+  <link rel="stylesheet" href="/admin/statics/css/select2.min.css">
+  <link rel="stylesheet" href="/admin/statics/css/flatpickr.min.css">
+  <link rel="stylesheet" href="/admin/statics/css/main.css">
+  <link rel="stylesheet" href="/admin-assets/custom.css">
+  <link rel="icon" type="image/svg+xml" href="/admin-assets/app-icon.svg" />
+  {% if admin.custom_css %}
+  <link rel="stylesheet" href="/admin/statics/css/custom.css">
+  {% endif %}
+  {% block head %}
+  {% endblock %}
+  <title>{{ admin.title }}</title>
+</head>
+
+<body>
+  {% block body %}
+  <main>
+    {% block main %}
+    {% endblock %}
+  </main>
+  {% endblock %}
+  <script type="text/javascript" src="/admin/statics/js/jquery.min.js"></script>
+  <script type="text/javascript" src="/admin/statics/js/tabler.min.js"></script>
+  <script type="text/javascript" src="/admin/statics/js/popper.min.js"></script>
+  <script type="text/javascript" src="/admin/statics/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="/admin/statics/js/select2.full.min.js"></script>
+  <script type="text/javascript" src="/admin/statics/js/flatpickr.min.js"></script>
+  <script type="text/javascript" src="/admin/statics/js/main.js"></script>
+  {% block tail %}
+  {% endblock %}
+
+  <!-- Flash Message Data -->
+  {% set flash_data = request.session.pop('_flash_message', None) %}
+  {% if flash_data %}
+  <script>
+    (function() {
+      var flashData = {{ flash_data | safe }};
+      if (flashData && flashData.message) {
+        // Criar container com estilos inline para garantir posicionamento
+        var container = document.getElementById('flash-container');
+        if (!container) {
+          container = document.createElement('div');
+          container.id = 'flash-container';
+          container.style.cssText = 'position:fixed;top:20px;right:20px;z-index:99999;max-width:500px;';
+          document.body.appendChild(container);
+        }
+
+        // Estilos baseados na categoria
+        var baseStyle = 'margin-bottom:10px;padding:15px 40px 15px 20px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.3);position:relative;word-break:break-word;';
+        var categoryStyles = {
+          'success': 'background-color:#d4edda;border:1px solid #c3e6cb;color:#155724;',
+          'error': 'background-color:#f8d7da;border:1px solid #f5c6cb;color:#721c24;',
+          'warning': 'background-color:#fff3cd;border:1px solid #ffeeba;color:#856404;',
+          'info': 'background-color:#cfe2ff;border:1px solid #b6d4fe;color:#084298;'
+        };
+        var categoryStyle = categoryStyles[flashData.category] || categoryStyles['info'];
+
+        // Criar mensagem com estilos inline
+        var msgDiv = document.createElement('div');
+        msgDiv.style.cssText = baseStyle + categoryStyle;
+
+        // Botão de fechar
+        var closeBtn = document.createElement('button');
+        closeBtn.innerHTML = '&times;';
+        closeBtn.style.cssText = 'position:absolute;top:10px;right:10px;background:none;border:none;font-size:20px;cursor:pointer;opacity:0.6;line-height:1;';
+        closeBtn.onclick = function() { msgDiv.remove(); };
+
+        // Texto da mensagem
+        var textSpan = document.createElement('span');
+        textSpan.textContent = flashData.message;
+
+        msgDiv.appendChild(closeBtn);
+        msgDiv.appendChild(textSpan);
+        container.appendChild(msgDiv);
+
+        // Auto-hide: 10 segundos para erro, 60 para sucesso
+        var hideTime = flashData.category === 'error' ? 10000 : 60000;
+        setTimeout(function() {
+          msgDiv.style.transition = 'opacity 0.5s';
+          msgDiv.style.opacity = '0';
+          setTimeout(function() { msgDiv.remove(); }, 500);
+        }, hideTime);
+      }
+    })();
+  </script>
+  {% endif %}
+</body>
+
+</html>

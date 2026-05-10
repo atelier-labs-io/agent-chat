@@ -1,0 +1,286 @@
+{% extends "sqladmin/layout.html" %}
+
+{% block content %}
+<div class="col-12">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Dashboard</h3>
+            <div class="card-actions">
+                <a href="{{ frontend_url }}/chat" class="btn btn-primary">
+                    <i class="fa-solid fa-comments me-2"></i> Ir para o Chat
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Bem-vindo ao painel administrativo do Agent Chat.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-sm-6 col-lg-3">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex align-items-center">
+                <div class="subheader">Utilizadores</div>
+            </div>
+            <div class="h1 mb-3">{{ stats.users_total }}</div>
+            <div class="d-flex mb-2">
+                <div>
+                    <span class="text-green d-inline-flex align-items-center lh-1">
+                        {{ stats.users_active }} ativos
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-sm-6 col-lg-3">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex align-items-center">
+                <div class="subheader">Grupos</div>
+            </div>
+            <div class="h1 mb-3">{{ stats.groups_total }}</div>
+            <div class="d-flex mb-2">
+                <div>
+                    <span class="text-muted">Total de grupos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-sm-6 col-lg-3">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex align-items-center">
+                <div class="subheader">Agentes</div>
+            </div>
+            <div class="h1 mb-3">{{ stats.agents_total }}</div>
+            <div class="d-flex mb-2">
+                <div>
+                    <span class="text-green d-inline-flex align-items-center lh-1">
+                        {{ stats.agents_active }} ativos
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-sm-6 col-lg-3">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex align-items-center">
+                <div class="subheader">Sugestões</div>
+            </div>
+            <div class="h1 mb-3">{{ stats.suggestions_total }}</div>
+            <div class="d-flex mb-2">
+                <div>
+                    <span class="text-green d-inline-flex align-items-center lh-1">
+                        {{ stats.suggestions_active }} ativas
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-12">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Acesso Rápido</h3>
+        </div>
+        <div class="card-body">
+            <div class="row g-2">
+                <div class="col">
+                    <a href="/admin/user/list" class="btn btn-primary w-100">
+                        <i class="fa-solid fa-users me-2"></i> Utilizadores
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="/admin/group/list" class="btn btn-primary w-100">
+                        <i class="fa-solid fa-users-rectangle me-2"></i> Grupos
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="/admin/agent/list" class="btn btn-primary w-100">
+                        <i class="fa-solid fa-robot me-2"></i> Agentes
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="/admin/agent-suggestion/list" class="btn btn-primary w-100">
+                        <i class="fa-solid fa-lightbulb me-2"></i> Sugestões
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="/admin/user-agent/list" class="btn btn-outline-primary w-100">
+                        <i class="fa-solid fa-link me-2"></i> Associações
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-6">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Últimos Utilizadores Registados</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table card-table table-vcenter">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Data</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in recent_users %}
+                    <tr>
+                        <td>{{ user.first_name }} {{ user.last_name or '' }}</td>
+                        <td class="text-muted">{{ user.email }}</td>
+                        <td>{{ user.created_at.strftime('%d/%m/%Y %H:%M') if user.created_at else '-' }}</td>
+                        <td>
+                            {% if user.is_active %}
+                            <span class="badge bg-success">Ativo</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Inativo</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-muted text-center">Sem utilizadores registados</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-6">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Últimas Associações de Agentes</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table card-table table-vcenter">
+                <thead>
+                    <tr>
+                        <th>Utilizador</th>
+                        <th>Agente</th>
+                        <th>Data</th>
+                        <th>Default</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for assoc in recent_associations %}
+                    <tr>
+                        <td>{{ assoc.user.email if assoc.user else '-' }}</td>
+                        <td>
+                            <span class="badge bg-blue-lt">
+                                <i class="fa-solid fa-robot me-1"></i>{{ assoc.agent.name if assoc.agent else '-' }}
+                            </span>
+                        </td>
+                        <td>{{ assoc.created_at.strftime('%d/%m/%Y %H:%M') if assoc.created_at else '-' }}</td>
+                        <td>
+                            {% if assoc.is_default %}
+                            <span class="badge bg-green">Sim</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Não</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-muted text-center">Sem associações recentes</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-6">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Últimos Agentes Criados</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table card-table table-vcenter">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Data</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for agent in recent_agents %}
+                    <tr>
+                        <td>{{ agent.name }}</td>
+                        <td>{{ agent.created_at.strftime('%d/%m/%Y %H:%M') if agent.created_at else '-' }}</td>
+                        <td>
+                            {% if agent.is_active %}
+                            <span class="badge bg-success">Ativo</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Inativo</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-muted text-center">Sem agentes criados</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-6">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Últimos Grupos Criados</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table card-table table-vcenter">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Data</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for group in recent_groups %}
+                    <tr>
+                        <td>{{ group.name }}</td>
+                        <td>{{ group.created_at.strftime('%d/%m/%Y %H:%M') if group.created_at else '-' }}</td>
+                        <td>
+                            {% if group.is_active %}
+                            <span class="badge bg-success">Ativo</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Inativo</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-muted text-center">Sem grupos criados</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
