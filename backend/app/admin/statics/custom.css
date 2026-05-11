@@ -11,15 +11,15 @@
     padding: 1rem 0;
 }
 
-/* Botão primary customizado */
+/* Botão primary customizado — alinhado com a primary do chat (gradiente azul/indigo) */
 .btn-primary {
-    background-color: oklch(0.596 0.145 163.225) !important;
-    border-color: oklch(0.596 0.145 163.225) !important;
+    background-color: oklch(0.7 0.14 230) !important;
+    border-color: oklch(0.7 0.14 230) !important;
 }
 
 .btn-primary:hover {
-    background-color: oklch(0.536 0.145 163.225) !important;
-    border-color: oklch(0.536 0.145 163.225) !important;
+    background-color: oklch(0.55 0.18 270) !important;
+    border-color: oklch(0.55 0.18 270) !important;
 }
 
 /* Flash Messages - Toast Style */

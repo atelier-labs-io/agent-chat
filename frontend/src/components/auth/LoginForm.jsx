@@ -82,7 +82,7 @@ const LoginForm = () => {
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
             <img
-              className="min-w-[190px] max-w-[240px] m-4 dark:invert"
+              className="min-w-[190px] max-w-[240px] m-4 brightness-0 dark:invert"
               src={Logo}
               alt="Agent Chat"
             />
