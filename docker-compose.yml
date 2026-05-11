@@ -1,3 +1,9 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
 services:
   # PostgreSQL Database
   postgres:
@@ -9,9 +15,20 @@ services:
       - agent.env
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    # Expor a porta só é necessário para ligar ferramentas externas (DBeaver, psql).
+    # Em produção, comentar para manter a BD apenas na rede interna.
     ports:
       - "5432:5432"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    logging: *default-logging
     networks:
       - agent-chat-network
 
@@ -26,12 +43,28 @@ services:
     ports:
       - "8002:8000"
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     networks:
       - agent-chat-network
+    # NOTE: o bind-mount substitui o conteúdo da imagem em runtime. É necessário
+    # actualmente porque o Dockerfile do backend não faz COPY do código fonte.
+    # Para um build de produção self-contained, remover este volume e adicionar
+    # `COPY app/ /app/` ao backend/Dockerfile.
     volumes:
       - ./backend/app:/app
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     restart: unless-stopped
+    logging: *default-logging
 
   # Frontend
   frontend:
@@ -43,16 +76,19 @@ services:
       - agent.env
     ports:
       - "3000:3000"
-      - "5173:5173"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     networks:
       - agent-chat-network
     restart: unless-stopped
+    logging: *default-logging
 
+  # Reverse proxy (opcional, activado com profile "proxy" — usado em `make prod`)
   nginx:
     image: nginx:alpine
     container_name: agent-chat-proxy
+    profiles: ["proxy"]
     ports:
       - "80:80"
       - "443:443"
@@ -60,10 +96,14 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/ssl:/etc/nginx/ssl:ro
     depends_on:
-      - frontend
-      - backend
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
     networks:
       - agent-chat-network
+    restart: unless-stopped
+    logging: *default-logging
 
 
 volumes:
