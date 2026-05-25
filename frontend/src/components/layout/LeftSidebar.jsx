@@ -26,8 +26,8 @@ import { useTheme } from '@/context/ThemeContext';
 import { apiChatService } from '@/services/apiChat';
 import { apiService } from '@/services/api';
 
-import LogoLight from '@/assets/logo-light.svg';
-import LogoDark from '@/assets/logo-dark.svg';
+import LogoLight from '@/assets/shore.png';
+import LogoDark from '@/assets/shore-white.png';
 
 const LeftSidebar = ({
   isOpen,

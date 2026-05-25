@@ -12,8 +12,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 
 import { useAuth } from '@/context/AuthContext';
 import { useShiftEnter } from '@/hooks/useShiftEnter';
+import { useTheme } from '@/context/ThemeContext';
 
-import Logo from "../../assets/logo-light.svg";
+import LogoLight from "../../assets/shore.png";
+import LogoDark from "../../assets/shore-white.png";
 
 // Schema de validação
 const loginSchema = z.object({
@@ -30,6 +32,7 @@ const loginSchema = z.object({
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const { login, isLoading, error } = useAuth();
+  const { resolvedTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -82,8 +85,8 @@ const LoginForm = () => {
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
             <img
-              className="min-w-[190px] max-w-[240px] m-4 brightness-0 dark:invert"
-              src={Logo}
+              className="min-w-[280px] max-w-[360px] mx-4 -my-6"
+              src={resolvedTheme === 'dark' ? LogoDark : LogoLight}
               alt="Agent Chat"
             />
           </div>
@@ -186,7 +189,7 @@ const LoginForm = () => {
 
             {/* Link para registro */}
             <div className="text-center text-sm text-muted-foreground">
-              Agent Chat © {new Date().getFullYear()}. All rights reserved.<br />
+              Shore IT © {new Date().getFullYear()}. All rights reserved.<br />
             </div>
           </CardFooter>
         </form>

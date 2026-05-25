@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bot, Shield, Zap, MessageSquare, Sparkles, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import Logo from '@/assets/logo-dark.svg';
-import Logo2 from '@/assets/logo-light.svg';
+import Logo from '@/assets/shore-white.png';
+import Logo2 from '@/assets/shore.png';
 import AI from '@/assets/bot-avatar.svg';
 
 
@@ -77,12 +77,12 @@ const Home = () => {
   return (
     <main className="home-page min-h-screen w-full">
       {/* Navbar */}
-      <nav className="relative z-20 w-full px-6 py-5 border-b border-white/10">
+      <nav className="relative z-20 w-full px-6 py-5 border-b border-white/10 overflow-visible">
         <div className="max-w-6xl mx-auto flex items-center justify-center sm:justify-between">
           <img
             src={Logo}
             alt="Agent Chat"
-            className="h-24 w-auto"
+            className="h-40 w-auto -my-8"
           />
           <div className="hidden sm:flex items-center gap-4">
             <Link
@@ -161,7 +161,7 @@ const Home = () => {
                       src={Logo2}
                       alt="Agent Chat"
                       loading="lazy"
-                      className="h-10 w-auto"
+                      className="h-20 w-auto -my-3"
                     />
                   </span>
                   <div className="flex gap-1.5 ml-auto">

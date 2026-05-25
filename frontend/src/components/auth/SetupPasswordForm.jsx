@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 import { apiService } from '@/services/api';
 import { trackEvent } from '@/utils/analytics';
-import Logo from '../../assets/logo-light.svg';
+import Logo from '../../assets/shore.png';
 
 const setupPasswordSchema = z
   .object({

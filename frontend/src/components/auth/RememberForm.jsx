@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { apiService } from '@/services/api';
 
-import Logo from "@/assets/logo-light.svg";
+import Logo from "@/assets/shore.png";
 
 // Schema de validação
 const rememberSchema = z.object({

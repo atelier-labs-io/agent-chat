@@ -38,7 +38,7 @@ def create_admin(app):
             secret_key=os.getenv("SECRET_KEY", "dev-secret-key")
         ),
         templates_dir=str(admin_dir / "templates"),
-        logo_url="/admin-assets/logo-dark.svg",
+        logo_url="/admin-assets/shore-white.png",
     )
 
     # Registrar views

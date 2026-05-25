@@ -18,7 +18,7 @@ import {
 
 import { useAuth } from '@/context/AuthContext';
 
-import Logo from '../../assets/logo-light.svg';
+import Logo from '../../assets/shore.png';
 
 const Header = () => {
   const { user, logout } = useAuth();
@@ -50,7 +50,7 @@ const Header = () => {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-blue-100 text-blue-600">
+                  <AvatarFallback className="bg-primary/10 text-primary">
                     {getInitials(user?.first_name, user?.last_name)}
                   </AvatarFallback>
                 </Avatar>
