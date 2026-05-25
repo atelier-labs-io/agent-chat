@@ -87,7 +87,7 @@ const LoginForm = () => {
             <img
               className="min-w-[280px] max-w-[360px] mx-4 -my-6"
               src={resolvedTheme === 'dark' ? LogoDark : LogoLight}
-              alt="Agent Chat"
+              alt="Shore IT"
             />
           </div>
         <CardHeader className="space-y-1 text-center">
@@ -95,7 +95,7 @@ const LoginForm = () => {
             Bem-vindo
           </CardTitle>
           <CardDescription className="text-muted-foreground">
-            Introduza as suas credenciais para aceder ao Agent Chat
+            Introduza as suas credenciais para aceder ao Shore IT
           </CardDescription>
         </CardHeader>
 

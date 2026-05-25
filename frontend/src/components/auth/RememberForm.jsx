@@ -61,7 +61,7 @@ const RememberForm = () => {
           <img
             className="min-w-[190px] max-w-[240px] m-4"
             src={Logo}
-            alt="Agent Chat"
+            alt="Shore IT"
           />
         </div>
         
