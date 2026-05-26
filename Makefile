@@ -2,7 +2,7 @@
 
 # Default target
 help:
-	@echo "Shore IT- Docker Commands"
+	@echo "Shore IT - Docker Commands"
 	@echo ""
 	@echo "Available commands:"
 	@echo "  build     - Build all Docker images"

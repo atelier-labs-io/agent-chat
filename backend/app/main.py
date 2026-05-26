@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 # Criar aplicação FastAPI
 app = FastAPI(
-    title="Shore ITAPI",
+    title="Shore IT API",
     description="API de autenticação para o sistema Shore IT",
     version="1.0.0",
     docs_url="/docs",
@@ -134,7 +134,7 @@ async def health_check():
     """
     return {
         "status": "ok",
-        "message": "Shore ITAPI está funcionando",
+        "message": "Shore IT API está funcionando",
         "version": "1.0.0",
     }
 

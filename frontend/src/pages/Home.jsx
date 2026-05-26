@@ -244,7 +244,7 @@ const Home = () => {
 
       {/* Footer */}
       <footer className="relative z-10 px-6 py-8 text-center text-sm text-gray-500 border-t border-white/10">
-        Shore IT&copy; {new Date().getFullYear()}. Todos os direitos reservados.
+        Shore IT &copy; {new Date().getFullYear()}. Todos os direitos reservados.
       </footer>
     </main>
   );
