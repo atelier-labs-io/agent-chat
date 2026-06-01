@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo, lazy, Suspense } from 'react';
 import { Send, RefreshCw, AlertCircle, Sparkles, ChevronDown, X, ArrowUp, Bot, Check } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -14,6 +14,8 @@ import LeftSidebar from '@/components/layout/LeftSidebar';
 import ChangePasswordDialog from '@/components/auth/ChangePasswordDialog';
 import LinkPreview from '@/components/chat/LinkPreview';
 import CodeBlock from '@/components/chat/CodeBlock';
+// Lazy: o recharts é pesado e só é preciso quando uma mensagem traz um gráfico.
+const ChartBlock = lazy(() => import('@/components/chat/ChartBlock'));
 import MessageActions from '@/components/chat/MessageActions';
 import ImagePreview from '@/components/chat/ImagePreview';
 import {
@@ -516,6 +518,14 @@ const Chat = () => {
                               code: ({ className, children, ...props }) => {
                                 const match = /language-(\w+)/.exec(className || '');
                                 if (match) {
+                                  const lang = match[1].toLowerCase();
+                                  if (lang === 'chart' || lang === 'recharts') {
+                                    return (
+                                      <Suspense fallback={<div className="gc-chart-block" style={{ height: 280 }} />}>
+                                        <ChartBlock>{children}</ChartBlock>
+                                      </Suspense>
+                                    );
+                                  }
                                   return <CodeBlock language={match[1]}>{children}</CodeBlock>;
                                 }
                                 return (
