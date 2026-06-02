@@ -198,7 +198,8 @@ dist
 
 # Gatsby files
 .cache/
-public
+# NOTA: "public" (output de build do Gatsby) NÃO é ignorado neste projeto —
+# aqui é Vite, e frontend/public/ contém assets de origem (favicon, app-icon, etc.).
 
 # Vite build output
 dist/
