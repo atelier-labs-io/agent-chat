@@ -5,9 +5,9 @@ build-backend = "hatchling.build"
 [project]
 name = "agent-chat"
 version = "1.0.0"
-description = "Sistema de autenticação para o Agent Chat"
+description = "Sistema de autenticação para o PDV POS"
 authors = [
-    {name = "Agent Chat Team", email = "dev@example.com"},
+    {name = "PDV POS Team", email = "dev@example.com"},
 ]
 dependencies = [
     "fastapi[standard]>=0.104.1",

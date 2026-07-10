@@ -172,7 +172,7 @@ const LeftSidebar = ({
         {/* Header */}
         <div className="gc-sidebar-header">
           <div className="gc-brand">
-            <img src={resolvedTheme === 'dark' ? LogoDark : LogoLight} alt="Agent Chat" />
+            <img src={resolvedTheme === 'dark' ? LogoDark : LogoLight} alt="PDV POS" />
             <button className="gc-icon-btn gc-mobile-toggle" onClick={onToggle}>
               <X size={16} />
             </button>

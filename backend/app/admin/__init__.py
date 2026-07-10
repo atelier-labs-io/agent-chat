@@ -32,7 +32,7 @@ def create_admin(app):
     admin = CustomAdmin(
         app,
         engine,
-        title="Agent Chat Admin",
+        title="PDV POS Admin",
         base_url="/admin",
         authentication_backend=AdminAuthBackend(
             secret_key=os.getenv("SECRET_KEY", "dev-secret-key")

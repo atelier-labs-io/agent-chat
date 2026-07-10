@@ -23,8 +23,8 @@ logger = logging.getLogger(__name__)
 
 # Criar aplicação FastAPI
 app = FastAPI(
-    title="Agent Chat API",
-    description="API de autenticação para o sistema Agent Chat",
+    title="PDV POS API",
+    description="API de autenticação para o sistema PDV POS",
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
@@ -134,7 +134,7 @@ async def health_check():
     """
     return {
         "status": "ok",
-        "message": "Agent Chat API está funcionando",
+        "message": "PDV POS API está funcionando",
         "version": "1.0.0",
     }
 
@@ -146,7 +146,7 @@ async def root():
     Endpoint raiz da API
     """
     return {
-        "message": "Bem-vindo à API do Agent Chat",
+        "message": "Bem-vindo à API do PDV POS",
         "docs": "/docs",
         "redoc": "/redoc",
         "health": "/health",

@@ -59,9 +59,9 @@ const RememberForm = () => {
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
           <img
-            className="min-w-[190px] max-w-[240px] m-4"
+            className="w-24 h-24 mx-auto my-3 object-contain"
             src={Logo}
-            alt="Agent Chat"
+            alt="PDV POS"
           />
         </div>
         

@@ -199,6 +199,9 @@ dist
 # Gatsby files
 .cache/
 public
+# ...but frontend/public is a Vite source dir (favicon lives here) — keep it tracked
+!frontend/public/
+!frontend/public/**
 
 # Vite build output
 dist/

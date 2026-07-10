@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PDV POS">
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#f4f4f5"/>
+  <g fill="none" stroke="#191919" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 26 V18 A6 6 0 0 1 18 12 H26"/>
+    <path d="M38 12 H46 A6 6 0 0 1 52 18 V26"/>
+    <path d="M52 38 V46 A6 6 0 0 1 46 52 H38"/>
+    <path d="M26 52 H18 A6 6 0 0 1 12 46 V38"/>
+    <path d="M22 28 H42" stroke-width="5.5"/>
+    <path d="M22 36 H42" stroke-width="5.5"/>
+  </g>
+</svg>
