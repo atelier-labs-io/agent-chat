@@ -199,6 +199,8 @@ dist
 # Gatsby files
 .cache/
 public
+# o diretório public do Vite é código-fonte (favicon), não output de build
+!frontend/public/
 
 # Vite build output
 dist/
