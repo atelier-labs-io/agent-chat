@@ -32,13 +32,13 @@ def create_admin(app):
     admin = CustomAdmin(
         app,
         engine,
-        title="Agent Chat Admin",
+        title="Atelier Labs Admin",
         base_url="/admin",
         authentication_backend=AdminAuthBackend(
             secret_key=os.getenv("SECRET_KEY", "dev-secret-key")
         ),
         templates_dir=str(admin_dir / "templates"),
-        logo_url="/admin-assets/shore-white.png",
+        logo_url="/admin-assets/atelier-logo-dark.png",
     )
 
     # Registrar views

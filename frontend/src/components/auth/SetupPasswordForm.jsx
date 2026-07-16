@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 import { apiService } from '@/services/api';
 import { trackEvent } from '@/utils/analytics';
-import Logo from '../../assets/shore.png';
+import Logo from '../../assets/brand/logo-light.png';
 
 const setupPasswordSchema = z
   .object({
@@ -99,7 +99,7 @@ const SetupPasswordForm = () => {
     return (
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
-          <img className="min-w-[190px] max-w-[240px] m-4" src={Logo} alt="Agent Chat" />
+          <img className="min-w-[190px] max-w-[240px] m-4" src={Logo} alt="Atelier Labs" />
         </div>
         <CardHeader className="space-y-1 text-center">
           <CardTitle className="text-2xl font-bold text-gray-900">Link Inválido</CardTitle>
@@ -121,7 +121,7 @@ const SetupPasswordForm = () => {
     <div className="w-full">
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
-          <img className="min-w-[190px] max-w-[240px] m-4" src={Logo} alt="Agent Chat" />
+          <img className="min-w-[190px] max-w-[240px] m-4" src={Logo} alt="Atelier Labs" />
         </div>
         <CardHeader className="space-y-1 text-center">
           <CardTitle className="text-2xl font-bold text-gray-900">Definir Palavra-Passe</CardTitle>

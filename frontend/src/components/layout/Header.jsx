@@ -18,7 +18,7 @@ import {
 
 import { useAuth } from '@/context/AuthContext';
 
-import Logo from '../../assets/shore.png';
+import Logo from '../../assets/brand/logo-light.png';
 
 const Header = () => {
   const { user, logout } = useAuth();

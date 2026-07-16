@@ -14,8 +14,8 @@ import { useAuth } from '@/context/AuthContext';
 import { useShiftEnter } from '@/hooks/useShiftEnter';
 import { useTheme } from '@/context/ThemeContext';
 
-import LogoLight from "../../assets/shore.png";
-import LogoDark from "../../assets/shore-white.png";
+import LogoLight from "../../assets/brand/logo-light.png";
+import LogoDark from "../../assets/brand/logo-dark.png";
 
 // Schema de validação
 const loginSchema = z.object({
@@ -85,9 +85,9 @@ const LoginForm = () => {
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
             <img
-              className="min-w-[280px] max-w-[360px] mx-4 -my-6"
+              className="h-16 w-auto mx-4 mt-6 mb-2"
               src={resolvedTheme === 'dark' ? LogoDark : LogoLight}
-              alt="Agent Chat"
+              alt="Atelier Labs"
             />
           </div>
         <CardHeader className="space-y-1 text-center">
@@ -95,7 +95,7 @@ const LoginForm = () => {
             Bem-vindo
           </CardTitle>
           <CardDescription className="text-muted-foreground">
-            Introduza as suas credenciais para aceder ao Agent Chat
+            Introduza as suas credenciais para aceder ao Atelier Labs
           </CardDescription>
         </CardHeader>
 
@@ -189,7 +189,7 @@ const LoginForm = () => {
 
             {/* Link para registro */}
             <div className="text-center text-sm text-muted-foreground">
-              Shore IT © {new Date().getFullYear()}. All rights reserved.<br />
+              Atelier Labs © {new Date().getFullYear()}. All rights reserved.<br />
             </div>
           </CardFooter>
         </form>

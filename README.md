@@ -1,4 +1,4 @@
-# Agent Chat
+# Shore IT
 
 Plataforma whitelabel de chat conversacional com agentes de IA. Backend em FastAPI (auth + admin + proxy para um serviço de agente externo) e frontend em React 19 + Vite + Tailwind v4 + shadcn/ui.
 

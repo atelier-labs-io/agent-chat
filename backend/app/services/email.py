@@ -11,7 +11,8 @@ logger = logging.getLogger(__name__)
 
 FOOTER = (
     "\n\n--\n"
-    "Este email foi enviado automaticamente pelo sistema Agent Chat.\n"
+    "Este email foi enviado automaticamente pelo sistema Atelier Labs.\n"
+    "https://atelierlabs.io\n"
 )
 
 
@@ -53,7 +54,7 @@ class EmailService:
 
         text_body = (
             f"Olá {first_name},\n\n"
-            "Foi gerada uma nova senha de acesso para a sua conta no sistema Agent Chat.\n\n"
+            "Foi gerada uma nova senha de acesso para a sua conta no sistema Atelier Labs.\n\n"
             f"A sua nova senha temporária é: {password}\n\n"
             "Importante: por razões de segurança, será solicitado que altere esta senha "
             "no seu primeiro login.\n\n"
@@ -64,7 +65,7 @@ class EmailService:
         )
 
         try:
-            result = _send_email(email, "Nova senha de acesso - Agent Chat", text_body)
+            result = _send_email(email, "Nova senha de acesso - Atelier Labs", text_body)
             if result:
                 logger.info(f"[EmailService] Email de senha enviado para {email}")
             return result
@@ -81,7 +82,7 @@ class EmailService:
         """
         text_body = (
             f"Olá {first_name},\n\n"
-            "Bem-vindo ao sistema Agent Chat!\n\n"
+            "Bem-vindo ao sistema Atelier Labs!\n\n"
             "Foi criada uma conta para si. Para definir a sua palavra-passe, "
             "aceda ao seguinte link:\n"
             f"{activation_link}\n\n"
@@ -92,7 +93,7 @@ class EmailService:
         )
 
         try:
-            result = _send_email(email, "Ativação de Conta - Agent Chat", text_body)
+            result = _send_email(email, "Ativação de Conta - Atelier Labs", text_body)
             if result:
                 logger.info(f"[EmailService] Email de ativação enviado para {email}")
             return result
@@ -109,7 +110,7 @@ class EmailService:
         """
         text_body = (
             f"Olá {first_name},\n\n"
-            "Recebemos um pedido para recuperar a sua palavra-passe no sistema Agent Chat.\n\n"
+            "Recebemos um pedido para recuperar a sua palavra-passe no sistema Atelier Labs.\n\n"
             "Para definir uma nova palavra-passe, aceda ao seguinte link:\n"
             f"{recovery_link}\n\n"
             "O link de recuperação é válido por 48 horas. Após esse período, "
@@ -120,7 +121,7 @@ class EmailService:
 
         try:
             result = _send_email(
-                email, "Recuperação de Palavra-passe - Agent Chat", text_body
+                email, "Recuperação de Palavra-passe - Atelier Labs", text_body
             )
             if result:
                 logger.info(f"[EmailService] Email de recuperação enviado para {email}")

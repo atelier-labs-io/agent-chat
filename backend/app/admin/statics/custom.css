@@ -9,15 +9,15 @@
     padding: 1rem 0;
 }
 
-/* Botão primary customizado — alinhado com a primary do chat (#8DC63F → #5DBB46) */
+/* Botão primary customizado — alinhado com a primary do chat (#6366f1 → índigo-600) */
 .btn-primary {
-    background-color: oklch(0.78 0.18 130) !important;
-    border-color: oklch(0.78 0.18 130) !important;
+    background-color: oklch(0.585 0.233 277) !important;
+    border-color: oklch(0.585 0.233 277) !important;
 }
 
 .btn-primary:hover {
-    background-color: oklch(0.71 0.18 142) !important;
-    border-color: oklch(0.71 0.18 142) !important;
+    background-color: oklch(0.511 0.262 277) !important;
+    border-color: oklch(0.511 0.262 277) !important;
 }
 
 /* Flash Messages - Toast Style */
