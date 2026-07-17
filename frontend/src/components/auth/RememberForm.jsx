@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { apiService } from '@/services/api';
 
-import Logo from "@/assets/shore.png";
+import BrandLogo from '@/components/common/BrandLogo';
 
 // Schema de validação
 const rememberSchema = z.object({
@@ -58,10 +58,9 @@ const RememberForm = () => {
     <div className="w-full">
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
-          <img
+          <BrandLogo
+            variant="auto"
             className="min-w-[190px] max-w-[240px] m-4"
-            src={Logo}
-            alt="Agent Chat"
           />
         </div>
         

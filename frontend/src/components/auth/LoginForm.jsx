@@ -12,10 +12,9 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 
 import { useAuth } from '@/context/AuthContext';
 import { useShiftEnter } from '@/hooks/useShiftEnter';
-import { useTheme } from '@/context/ThemeContext';
+import { useBranding } from '@/context/BrandingContext';
 
-import LogoLight from "../../assets/shore.png";
-import LogoDark from "../../assets/shore-white.png";
+import BrandLogo from '@/components/common/BrandLogo';
 
 // Schema de validação
 const loginSchema = z.object({
@@ -32,7 +31,7 @@ const loginSchema = z.object({
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const { login, isLoading, error } = useAuth();
-  const { resolvedTheme } = useTheme();
+  const { appName } = useBranding();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -84,10 +83,9 @@ const LoginForm = () => {
     <div className="w-full">
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
-            <img
+            <BrandLogo
+              variant="auto"
               className="min-w-[280px] max-w-[360px] mx-4 -my-6"
-              src={resolvedTheme === 'dark' ? LogoDark : LogoLight}
-              alt="Agent Chat"
             />
           </div>
         <CardHeader className="space-y-1 text-center">
@@ -95,7 +93,7 @@ const LoginForm = () => {
             Bem-vindo
           </CardTitle>
           <CardDescription className="text-muted-foreground">
-            Introduza as suas credenciais para aceder ao Agent Chat
+            Introduza as suas credenciais para aceder ao {appName}
           </CardDescription>
         </CardHeader>
 
@@ -189,7 +187,7 @@ const LoginForm = () => {
 
             {/* Link para registro */}
             <div className="text-center text-sm text-muted-foreground">
-              Shore IT © {new Date().getFullYear()}. All rights reserved.<br />
+              {appName} © {new Date().getFullYear()}. All rights reserved.<br />
             </div>
           </CardFooter>
         </form>

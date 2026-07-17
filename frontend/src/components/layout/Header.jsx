@@ -18,7 +18,7 @@ import {
 
 import { useAuth } from '@/context/AuthContext';
 
-import Logo from '../../assets/shore.png';
+import BrandLogo from '@/components/common/BrandLogo';
 
 const Header = () => {
   const { user, logout } = useAuth();
@@ -39,7 +39,7 @@ const Header = () => {
         {/* Logo e Título */}
         <div className="flex items-center space-x-2 sm:space-x-4">
           <Link to="/chat" className="flex items-center space-x-2">
-            <img src={Logo} alt="Logo" className="max-w-[240px]" />
+            <BrandLogo variant="light" className="max-w-[240px]" />
           </Link>
         </div>
 

@@ -9,10 +9,11 @@ from admin.views import (
     AgentAdmin,
     AgentSuggestionAdmin,
     DashboardView,
+    GroupAdmin,
     PasswordSetupTokenAdmin,
+    RebrandingView,
     UserAdmin,
     UserAgentAdmin,
-    GroupAdmin,
 )
 from config.database import engine
 
@@ -38,11 +39,13 @@ def create_admin(app):
             secret_key=os.getenv("SECRET_KEY", "dev-secret-key")
         ),
         templates_dir=str(admin_dir / "templates"),
-        logo_url="/admin-assets/shore-white.png",
+        # Endpoint dinâmico: serve o upload do rebranding ou o default estático
+        logo_url="/api/branding/assets/logo_dark",
     )
 
     # Registrar views
     admin.add_view(DashboardView)
+    admin.add_view(RebrandingView)
     admin.add_view(UserAdmin)
     admin.add_view(GroupAdmin)
     admin.add_view(AgentAdmin)
