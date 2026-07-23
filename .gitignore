@@ -403,3 +403,6 @@ terraform.rc
 # Projeto específico
 # =====================================
 # Adicione arquivos específicos do seu projeto aqui
+# Exceção: lib/ acima é padrão Python (venv); o código frontend usa src/lib
+!frontend/src/lib/
+!frontend/src/lib/**

@@ -11,8 +11,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { apiService } from '@/services/api';
+import { useTheme } from '@/context/ThemeContext';
 
-import Logo from "@/assets/shore.png";
+import LogoLight from "@/assets/brand/logo-light.svg";
+import LogoDark from "@/assets/brand/logo-dark.svg";
 
 // Schema de validação
 const rememberSchema = z.object({
@@ -24,6 +26,7 @@ const rememberSchema = z.object({
 
 const RememberForm = () => {
   const navigate = useNavigate();
+  const { resolvedTheme } = useTheme();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const {
@@ -60,8 +63,8 @@ const RememberForm = () => {
         <div className="flex items-center justify-center">
           <img
             className="min-w-[190px] max-w-[240px] m-4"
-            src={Logo}
-            alt="Agent Chat"
+            src={resolvedTheme === 'dark' ? LogoDark : LogoLight}
+            alt="Abradee"
           />
         </div>
         

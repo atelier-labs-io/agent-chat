@@ -284,7 +284,7 @@ const Analytics = () => {
             label="Score líquido"
             value={kpis ? formatPercent(kpis.score_liquido) : '—'}
             sub={kpis ? `${kpis.thumbs_up} 👍 / ${kpis.thumbs_down} 👎` : '—'}
-            accent="oklch(0.55 0.05 250)"
+            accent="var(--primary)"
           />
           <KpiCard
             icon={ThumbsDown}
@@ -320,7 +320,7 @@ const Analytics = () => {
                   <YAxis stroke="var(--foreground-muted)" fontSize={11} />
                   <Tooltip contentStyle={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8 }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Line type="monotone" dataKey="thumbs_up" stroke="oklch(0.55 0.05 250)" strokeWidth={2} dot={false} name="👍" />
+                  <Line type="monotone" dataKey="thumbs_up" stroke="var(--primary)" strokeWidth={2} dot={false} name="👍" />
                   <Line type="monotone" dataKey="thumbs_down" stroke="oklch(0.62 0.23 27)" strokeWidth={2} dot={false} name="👎" />
                   <Line type="monotone" dataKey="regenerate" stroke="oklch(0.78 0.16 75)" strokeWidth={2} dot={false} name="🔄" />
                 </LineChart>
@@ -338,7 +338,7 @@ const Analytics = () => {
                   <YAxis stroke="var(--foreground-muted)" fontSize={11} />
                   <Tooltip contentStyle={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8 }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="thumbs_up" stackId="a" fill="oklch(0.55 0.05 250)" name="👍" />
+                  <Bar dataKey="thumbs_up" stackId="a" fill="var(--primary)" name="👍" />
                   <Bar dataKey="thumbs_down" stackId="a" fill="oklch(0.62 0.23 27)" name="👎" />
                   <Bar dataKey="regenerate" stackId="a" fill="oklch(0.78 0.16 75)" name="🔄" />
                 </BarChart>

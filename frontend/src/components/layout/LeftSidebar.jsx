@@ -26,8 +26,8 @@ import { useTheme } from '@/context/ThemeContext';
 import { apiChatService } from '@/services/apiChat';
 import { apiService } from '@/services/api';
 
-import LogoLight from '@/assets/shore.png';
-import LogoDark from '@/assets/shore-white.png';
+import LogoLight from '@/assets/brand/logo-light.svg';
+import LogoDark from '@/assets/brand/logo-dark.svg';
 
 const LeftSidebar = ({
   isOpen,
@@ -172,7 +172,7 @@ const LeftSidebar = ({
         {/* Header */}
         <div className="gc-sidebar-header">
           <div className="gc-brand">
-            <img src={resolvedTheme === 'dark' ? LogoDark : LogoLight} alt="Agent Chat" />
+            <img src={resolvedTheme === 'dark' ? LogoDark : LogoLight} alt="Abradee" />
             <button className="gc-icon-btn gc-mobile-toggle" onClick={onToggle}>
               <X size={16} />
             </button>
