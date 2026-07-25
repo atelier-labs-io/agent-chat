@@ -53,7 +53,11 @@ export function deriveBrandCss(primaryHex, secondaryHex) {
   const s = hexToOklch(secondaryHex || primaryHex);
   const active = { ...s, l: Math.max(s.l - 0.09, 0) };
 
-  return `:root {
+  // :root:root (e :root:root.dark) têm especificidade superior aos blocos
+  // :root/.dark do global.css — o override vence independentemente da ordem
+  // das <style> no <head> (em dev o Vite injeta o global.css DEPOIS da tag
+  // anti-flash do index.html, que senão perderia por ordem no cascade).
+  return `:root:root {
   --primary: ${oklch(p)};
   --primary-hover: ${oklch(s)};
   --primary-active: ${oklch(active)};
@@ -71,7 +75,7 @@ export function deriveBrandCss(primaryHex, secondaryHex) {
   --chart-4: ${oklch(active)};
   --chart-5: ${oklch({ l: 0.45, c: 0.15, h: s.h })};
 }
-.dark {
+:root:root.dark {
   --accent: oklch(0.34 0 0);
   --secondary: ${oklch({ l: 0.34, c: 0.03, h: p.h })};
   --primary-soft: ${oklch(s, 0.25)};
@@ -93,8 +97,10 @@ export function applyBrandCss(css) {
   if (!tag) {
     tag = document.createElement('style');
     tag.id = BRANDING_STYLE_ID;
-    document.head.appendChild(tag);
   }
+  // appendChild move a tag para o fim do <head> mesmo quando já existe —
+  // garante que fica depois de estilos injetados entretanto (Vite dev/HMR)
+  document.head.appendChild(tag);
   tag.textContent = css;
 }
 

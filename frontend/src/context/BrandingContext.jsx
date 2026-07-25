@@ -74,11 +74,13 @@ export function BrandingProvider({ children }) {
         };
 
         writeBrandingCache(next);
-        setBranding((current) => {
-          if (current?.version === next.version) return current;
-          applyDocumentBranding(next);
-          return next;
-        });
+        // Aplicar SEMPRE, mesmo com versão igual à da cache: a tag anti-flash
+        // do index.html é injetada antes dos estilos do Vite e o CSS em cache
+        // pode estar num formato antigo — reaplicar corrige posição e conteúdo.
+        applyDocumentBranding(next);
+        setBranding((current) =>
+          current?.version === next.version ? current : next
+        );
       })
       .catch(() => {
         // Backend indisponível — mantém a cache/defaults já aplicados
