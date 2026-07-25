@@ -9,12 +9,12 @@ import {
 import { apiService, API_BASE_URL } from '@/services/api';
 
 // Defaults estáticos — usados quando não há branding configurado no backend
-import LogoLight from '@/assets/shore.png';
-import LogoDark from '@/assets/shore-white.png';
-import Icon from '@/assets/bot-avatar.svg';
+import LogoLight from '@/assets/logo-light.png';
+import LogoDark from '@/assets/logo-dark.png';
+import Icon from '@/assets/icon.svg';
 
 const DEFAULT_APP_NAME = 'Agent Chat';
-const DEFAULT_FAVICON = '/app-icon.svg';
+const DEFAULT_FAVICON = '/icon.svg';
 const DEFAULT_THEME_COLOR = '#475569';
 
 const BrandingContext = createContext(null);
