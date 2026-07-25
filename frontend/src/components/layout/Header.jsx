@@ -39,7 +39,7 @@ const Header = () => {
         {/* Logo e Título */}
         <div className="flex items-center space-x-2 sm:space-x-4">
           <Link to="/chat" className="flex items-center space-x-2">
-            <BrandLogo variant="light" className="max-w-[240px]" />
+            <BrandLogo variant="light" className="h-12 w-auto max-w-[220px] object-contain" />
           </Link>
         </div>
 

@@ -81,7 +81,7 @@ const Home = () => {
           <img
             src={logos.dark}
             alt={appName}
-            className="h-40 w-auto -my-8"
+            className="h-14 w-auto max-w-[220px] object-contain"
           />
           <div className="hidden sm:flex items-center gap-4">
             <Link
@@ -157,7 +157,7 @@ const Home = () => {
                       src={logos.light}
                       alt={appName}
                       loading="lazy"
-                      className="h-20 w-auto -my-3"
+                      className="h-10 w-auto max-w-[150px] object-contain"
                     />
                   </span>
                   <div className="flex gap-1.5 ml-auto">

@@ -387,7 +387,7 @@
 }
 .gc-sidebar-header { padding: 18px 18px 14px; }
 .gc-brand { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
-.gc-brand img { height: 180px; max-width: 100%; min-width: 0; object-fit: contain; object-position: center; margin: -54px 0; }
+.gc-brand img { height: 72px; max-width: 100%; min-width: 0; object-fit: contain; object-position: center; }
 .gc-brand .gc-mobile-toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 
 .gc-new-btn {

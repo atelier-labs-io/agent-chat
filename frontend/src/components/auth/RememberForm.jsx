@@ -60,7 +60,7 @@ const RememberForm = () => {
         <div className="flex items-center justify-center">
           <BrandLogo
             variant="auto"
-            className="min-w-[190px] max-w-[240px] m-4"
+            className="h-20 w-auto max-w-[260px] object-contain m-4"
           />
         </div>
         

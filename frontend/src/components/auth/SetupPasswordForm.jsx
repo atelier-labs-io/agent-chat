@@ -99,7 +99,7 @@ const SetupPasswordForm = () => {
     return (
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
-          <BrandLogo variant="auto" className="min-w-[190px] max-w-[240px] m-4" />
+          <BrandLogo variant="auto" className="h-20 w-auto max-w-[260px] object-contain m-4" />
         </div>
         <CardHeader className="space-y-1 text-center">
           <CardTitle className="text-2xl font-bold text-gray-900">Link Inválido</CardTitle>
@@ -121,7 +121,7 @@ const SetupPasswordForm = () => {
     <div className="w-full">
       <Card className="w-full max-w-md shadow-lg login-card-enhanced">
         <div className="flex items-center justify-center">
-          <BrandLogo variant="auto" className="min-w-[190px] max-w-[240px] m-4" />
+          <BrandLogo variant="auto" className="h-20 w-auto max-w-[260px] object-contain m-4" />
         </div>
         <CardHeader className="space-y-1 text-center">
           <CardTitle className="text-2xl font-bold text-gray-900">Definir Palavra-Passe</CardTitle>
