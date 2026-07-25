@@ -152,9 +152,6 @@ const Home = () => {
               <div className="rounded-xl bg-gray-50 p-5 sm:p-6">
                 {/* Mock nav bar */}
                 <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-200">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100">
-                    <img src={logos.icon} alt={appName} loading="lazy" className="h-8 w-8 shrink-0 rounded-full" />
-                  </div>
                   <span className="text-sm font-medium text-gray-700">
                     <img
                       src={logos.light}
