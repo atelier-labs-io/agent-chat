@@ -50,9 +50,14 @@ async def get_branding_asset(
         )
 
     etag = f'"{int(asset.updated_at.timestamp())}"'
+    versioned = "v" in request.query_params
     headers = {
-        # Seguro porque a URL usada pelo frontend é versionada (?v=epoch)
-        "Cache-Control": "public, max-age=31536000, immutable",
+        # Cache imutável só nas URLs versionadas (?v=epoch, usadas pelo
+        # frontend). O SQLAdmin consome as URLs sem versão (logo_url, favicon,
+        # login) — essas revalidam por ETag para refletirem novos uploads.
+        "Cache-Control": (
+            "public, max-age=31536000, immutable" if versioned else "no-cache"
+        ),
         "ETag": etag,
         "X-Content-Type-Options": "nosniff",
     }

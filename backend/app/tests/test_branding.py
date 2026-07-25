@@ -92,7 +92,9 @@ def test_asset_com_upload_devolve_bytes_e_etag(client, db):
     assert response.status_code == 200
     assert response.content == SVG_BYTES
     assert response.headers["content-type"].startswith("image/svg+xml")
-    assert "immutable" in response.headers["cache-control"]
+    # Sem ?v= (admin: logo_url, favicon, login) revalida por ETag para
+    # refletir novos uploads sem hard reload
+    assert response.headers["cache-control"] == "no-cache"
     # SVG público: nunca executar scripts
     assert "sandbox" in response.headers["content-security-policy"]
 
@@ -101,6 +103,10 @@ def test_asset_com_upload_devolve_bytes_e_etag(client, db):
         "/api/branding/assets/icon", headers={"If-None-Match": etag}
     )
     assert not_modified.status_code == 304
+
+    # URL versionada (frontend): cache imutável de longa duração
+    versioned = client.get("/api/branding/assets/icon?v=123")
+    assert "immutable" in versioned.headers["cache-control"]
 
 
 def test_theme_css_reflete_cores(client, db):
