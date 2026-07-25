@@ -28,10 +28,10 @@ _STATICS_DIR = Path(__file__).resolve().parent.parent / "admin" / "statics"
 
 # Ficheiros servidos quando o kind não tem upload em DB (defaults atuais)
 DEFAULT_ASSET_FILES = {
-    "logo_light": _STATICS_DIR / "shore.png",
-    "logo_dark": _STATICS_DIR / "shore-white.png",
-    "icon": _STATICS_DIR / "bot-avatar.svg",
-    "favicon": _STATICS_DIR / "app-icon.svg",
+    "logo_light": _STATICS_DIR / "logo-light.png",
+    "logo_dark": _STATICS_DIR / "logo-dark.png",
+    "icon": _STATICS_DIR / "icon.svg",
+    "favicon": _STATICS_DIR / "favicon.svg",
 }
 
 _MAGIC_SNIFFERS = {

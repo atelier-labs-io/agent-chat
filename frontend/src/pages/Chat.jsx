@@ -376,7 +376,7 @@ const Chat = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button className="gc-model-pill" style={{ minWidth: 0, maxWidth: '100%' }}>
-                    <Sparkles size={14} style={{ color: 'oklch(0.55 0.05 250)', flexShrink: 0 }} />
+                    <Sparkles size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                     <span style={{ fontWeight: 500, flexShrink: 0 }}>{appName}</span>
                     {selectedAgent?.agent?.name && (
                       <span style={{ color: 'var(--foreground-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>· {selectedAgent.agent.name}</span>
@@ -411,7 +411,7 @@ const Chat = () => {
               </DropdownMenu>
             ) : (
               <div className="gc-model-pill" style={{ minWidth: 0, maxWidth: '100%', cursor: 'default' }}>
-                <Sparkles size={14} style={{ color: 'oklch(0.55 0.05 250)', flexShrink: 0 }} />
+                <Sparkles size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                 <span style={{ fontWeight: 500, flexShrink: 0 }}>{appName}</span>
                 {selectedAgent?.agent?.name && (
                   <span style={{ color: 'var(--foreground-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>· {selectedAgent.agent.name}</span>

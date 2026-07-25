@@ -15,7 +15,7 @@ import Icon from '@/assets/icon.svg';
 
 const DEFAULT_APP_NAME = 'Agent Chat';
 const DEFAULT_FAVICON = '/icon.svg';
-const DEFAULT_THEME_COLOR = '#475569';
+const DEFAULT_THEME_COLOR = '#6366f1';
 
 const BrandingContext = createContext(null);
 
