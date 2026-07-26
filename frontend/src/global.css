@@ -62,6 +62,18 @@
   --chart-4: oklch(0.4206 0.2301 277.0);
   --chart-5: oklch(0.4500 0.1500 277.0);
 
+  /* --- séries dos gráficos do chat (fallback quando o spec não traz cor) ---
+     Paleta categórica validada (CVD e visão normal) contra a surface clara;
+     a ordem é fixa — não reordenar nem ciclar. */
+  --viz-1: #2a78d6;
+  --viz-2: #eb6834;
+  --viz-3: #1baf7a;
+  --viz-4: #eda100;
+  --viz-5: #e87ba4;
+  --viz-6: #008300;
+  --viz-7: #4a3aa7;
+  --viz-8: #e34948;
+
   /* --- sidebar --- */
   --sidebar:                     oklch(1.000 0 0);
   --sidebar-foreground:          oklch(23.89% 0.00185 106.77);
@@ -149,6 +161,16 @@
   --shadow-xl: 0 16px 32px -8px oklch(0 0 0 / 0.60), 0 8px 16px -4px oklch(0 0 0 / 0.40);
   --shadow-card: 0 1px 2px 0 oklch(0 0 0 / 0.40), 0 4px 16px -6px oklch(0 0 0 / 0.50);
   --shadow-glow: 0 0 0 1px oklch(0.5854 0.2041 277.1 / 0.25), 0 4px 24px -4px oklch(0.5106 0.2301 277.0 / 0.45);
+
+  /* Mesmas oito matizes, re-escaladas e validadas contra a surface escura. */
+  --viz-1: #3987e5;
+  --viz-2: #d95926;
+  --viz-3: #199e70;
+  --viz-4: #c98500;
+  --viz-5: #d55181;
+  --viz-6: #008300;
+  --viz-7: #9085e9;
+  --viz-8: #e66767;
 
   --sidebar:                     oklch(0.26 0 0);
   --sidebar-foreground:          oklch(0.985 0.002 180);
@@ -488,6 +510,25 @@
 .gc-code-copy:hover { background: color-mix(in oklab, var(--foreground) 8%, transparent); color: var(--foreground); }
 .gc-code-copy span { display: inline-block; }
 .gc-code-block pre { margin: 0 !important; }
+
+/* Chart block (```recharts``` spec renderizado) */
+.gc-chart-block {
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  margin: 8px 0;
+  padding: 12px 14px 8px;
+}
+.gc-chart-title {
+  font-size: 13px; font-weight: 600; color: var(--foreground);
+  margin-bottom: 10px; line-height: 1.35;
+}
+.gc-chart-canvas { width: 100%; height: 280px; }
+.gc-chart-canvas .recharts-cartesian-axis-tick text { fill: var(--foreground-muted); }
+.gc-chart-unit {
+  font-size: 11px; color: var(--foreground-subtle);
+  text-align: right; margin-top: 4px; font-variant-numeric: tabular-nums;
+}
 
 /* Message actions toolbar (hover) */
 .gc-msg-actions {
