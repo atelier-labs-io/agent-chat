@@ -4,10 +4,11 @@ Modelos de dados da aplicação
 """
 
 from .agents import Agent, AgentSuggestion, UserAgent
-from .user import User
-from .groups import Group, UserGroup, AgentGroup
-from .password_setup_token import PasswordSetupToken
+from .branding import BrandAsset, BrandSettings
+from .groups import AgentGroup, Group, UserGroup
 from .message_feedback import MessageFeedback
+from .password_setup_token import PasswordSetupToken
+from .user import User
 
 __all__ = [
     "User",
@@ -19,4 +20,6 @@ __all__ = [
     "AgentGroup",
     "PasswordSetupToken",
     "MessageFeedback",
+    "BrandSettings",
+    "BrandAsset",
 ]

@@ -4,10 +4,9 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSanitize from 'rehype-sanitize';
 
-import AI from "@/assets/bot-avatar.svg";
-
 import { useAuth } from '@/context/AuthContext';
 import { useAgent } from '@/context/AgentContext';
+import { useBranding } from '@/context/BrandingContext';
 import { apiChatService } from '@/services/apiChat';
 import { apiService } from '@/services/api';
 import LeftSidebar from '@/components/layout/LeftSidebar';
@@ -30,6 +29,8 @@ const MAX_CHARS = 2000;
 const Chat = () => {
   const { user } = useAuth();
   const { agents, selectedAgent, selectAgent, suggestions } = useAgent();
+  const { appName, logos } = useBranding();
+  const AI = logos.icon;
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -376,7 +377,7 @@ const Chat = () => {
                 <DropdownMenuTrigger asChild>
                   <button className="gc-model-pill" style={{ minWidth: 0, maxWidth: '100%' }}>
                     <Sparkles size={14} style={{ color: 'oklch(0.55 0.05 250)', flexShrink: 0 }} />
-                    <span style={{ fontWeight: 500, flexShrink: 0 }}>Agent Chat</span>
+                    <span style={{ fontWeight: 500, flexShrink: 0 }}>{appName}</span>
                     {selectedAgent?.agent?.name && (
                       <span style={{ color: 'var(--foreground-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>· {selectedAgent.agent.name}</span>
                     )}
@@ -411,7 +412,7 @@ const Chat = () => {
             ) : (
               <div className="gc-model-pill" style={{ minWidth: 0, maxWidth: '100%', cursor: 'default' }}>
                 <Sparkles size={14} style={{ color: 'oklch(0.55 0.05 250)', flexShrink: 0 }} />
-                <span style={{ fontWeight: 500, flexShrink: 0 }}>Agent Chat</span>
+                <span style={{ fontWeight: 500, flexShrink: 0 }}>{appName}</span>
                 {selectedAgent?.agent?.name && (
                   <span style={{ color: 'var(--foreground-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>· {selectedAgent.agent.name}</span>
                 )}
@@ -431,7 +432,7 @@ const Chat = () => {
           {isEmpty ? (
             /* Welcome state */
             <div className="gc-welcome">
-              <img src={AI} alt="Agent Chat" className="gc-logo-big" />
+              <img src={AI} alt={appName} className="gc-logo-big" />
               <div>
                 <h1 className="gc-hello">{currentTitle || `${getSalutation()}, ${user?.first_name || 'Usuário'}`}</h1>
                 <p className="gc-subhello" style={{ marginTop: 10 }}>Como posso ajudar hoje?</p>
@@ -497,7 +498,7 @@ const Chat = () => {
                     <div className="gc-msg-avatar">
                       {message.sender === 'user'
                         ? initials
-                        : <img src={AI} alt="Agent Chat" />
+                        : <img src={AI} alt={appName} />
                       }
                     </div>
                     <div className="gc-bubble">
@@ -628,7 +629,7 @@ const Chat = () => {
                 onFocus={() => setComposerFocused(true)}
                 onBlur={() => setComposerFocused(false)}
                 onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendMessage(); } }}
-                placeholder={isConnected ? "Pergunte ao Agent Chat…" : "Aguarde pela conexão..."}
+                placeholder={isConnected ? `Pergunte ao ${appName}…` : "Aguarde pela conexão..."}
                 rows={1}
                 disabled={isLoading || isLoadingHistory || !isConnected}
               />

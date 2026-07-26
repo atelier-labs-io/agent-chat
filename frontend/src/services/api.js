@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Configuração base da API
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || `${window.location.origin}`;
+export const API_BASE_URL = import.meta.env.VITE_API_URL || `${window.location.origin}`;
 
 // Criar instância do axios
 const api = axios.create({
@@ -163,6 +163,11 @@ export const apiService = {
       api.get('/api/message-feedback', {
         params: { external_session_id: sessionId },
       }),
+  },
+
+  // Branding dinâmico (endpoint público)
+  branding: {
+    get: () => api.get('/api/branding'),
   },
 
   // Analytics admin

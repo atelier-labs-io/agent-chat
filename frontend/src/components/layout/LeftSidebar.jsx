@@ -26,8 +26,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { apiChatService } from '@/services/apiChat';
 import { apiService } from '@/services/api';
 
-import LogoLight from '@/assets/logo-light.svg';
-import LogoDark from '@/assets/logo-dark.svg';
+import BrandLogo from '@/components/common/BrandLogo';
 
 const LeftSidebar = ({
   isOpen,
@@ -39,7 +38,7 @@ const LeftSidebar = ({
 }) => {
   const { user, logout } = useAuth();
   const { selectedAgent } = useAgent();
-  const { theme, resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [sessions, setSessions] = useState([]);
   const [isLoadingSessions, setIsLoadingSessions] = useState(false);
   const [error, setError] = useState('');
@@ -172,7 +171,7 @@ const LeftSidebar = ({
         {/* Header */}
         <div className="gc-sidebar-header">
           <div className="gc-brand">
-            <img src={resolvedTheme === 'dark' ? LogoDark : LogoLight} alt="Agent Chat" />
+            <BrandLogo variant="auto" />
             <button className="gc-icon-btn gc-mobile-toggle" onClick={onToggle}>
               <X size={16} />
             </button>

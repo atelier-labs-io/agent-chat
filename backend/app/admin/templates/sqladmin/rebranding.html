@@ -1,0 +1,168 @@
+{% extends "sqladmin/layout.html" %}
+
+{% block content_header %}
+<div class="page-header d-print-none">
+  <div class="container-fluid">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h2 class="page-title"><i class="fa-solid fa-palette me-2"></i>Rebranding</h2>
+        <div class="text-muted mt-1">
+          Personalize o nome, as cores e as imagens da marca. As alterações aplicam-se
+          de imediato ao frontend e a este painel — sem rebuild.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  {% if logos_incomplete %}
+  <div class="alert alert-warning" role="alert">
+    <i class="fa-solid fa-triangle-exclamation me-1"></i>
+    Só um dos logos foi personalizado — o outro continua com o default, o que pode
+    misturar marcas entre o tema claro e o escuro. Carregue ambos os logos.
+  </div>
+  {% endif %}
+
+  <form method="POST" action="/admin/rebranding" enctype="multipart/form-data">
+    <input type="hidden" name="action" value="save">
+
+    <div class="row row-cards">
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title">Identidade</h3></div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label class="form-label" for="app_name">Nome da marca</label>
+              <input type="text" class="form-control" id="app_name" name="app_name"
+                     maxlength="120" placeholder="Agent Chat"
+                     value="{{ settings.app_name or '' if settings else '' }}">
+              <small class="form-hint">
+                Substitui o nome nos títulos, login, chat e rodapés. Vazio = default.
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="primary_color_text">Cor primária</label>
+              <div class="input-group">
+                <input type="color" class="form-control form-control-color" id="primary_color"
+                       value="{{ settings.primary_color or '#6366f1' if settings else '#6366f1' }}">
+                <input type="text" class="form-control" id="primary_color_text" name="primary_color"
+                       pattern="^#?[0-9a-fA-F]{6}$" placeholder="#6366f1"
+                       value="{{ settings.primary_color or '' if settings else '' }}">
+              </div>
+              <small class="form-hint">Botões, links, focus e realces. Vazio = default.</small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="secondary_color_text">Cor secundária</label>
+              <div class="input-group">
+                <input type="color" class="form-control form-control-color" id="secondary_color"
+                       value="{{ settings.secondary_color or '#4f46e5' if settings else '#4f46e5' }}">
+                <input type="text" class="form-control" id="secondary_color_text" name="secondary_color"
+                       pattern="^#?[0-9a-fA-F]{6}$" placeholder="#4f46e5"
+                       value="{{ settings.secondary_color or '' if settings else '' }}">
+              </div>
+              <small class="form-hint">Hover dos botões e segundo ponto dos gradientes.</small>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">Pré-visualização</label>
+              <div class="d-flex align-items-center gap-2">
+                <span id="swatch-primary" class="badge" style="width:48px;height:24px;"></span>
+                <span id="swatch-secondary" class="badge" style="width:48px;height:24px;"></span>
+                <button type="button" class="btn" id="preview-btn"
+                        style="color:#fff;border:none;">Botão de exemplo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <div class="card-header">
+            <h3 class="card-title">Imagens</h3>
+            <div class="card-subtitle">PNG, SVG, JPEG ou WEBP — máx. {{ max_asset_mb }} MB cada.</div>
+          </div>
+          <div class="card-body">
+            {% for asset in assets %}
+            <div class="mb-3 pb-3 {% if not loop.last %}border-bottom{% endif %}">
+              <label class="form-label" for="asset_{{ asset.kind }}">
+                {{ asset.label }}
+                {% if asset.custom %}
+                <span class="badge bg-green-lt">personalizado
+                  ({{ asset.mime }}, {{ (asset.size / 1024) | round(1) }} KB)</span>
+                {% else %}
+                <span class="badge bg-secondary-lt">default</span>
+                {% endif %}
+              </label>
+              <div class="d-flex align-items-center gap-3">
+                <span class="avatar avatar-lg"
+                      style="background: {{ '#1f2937' if asset.kind == 'logo_dark' else '#f1f5f9' }} url('{{ asset.preview_url }}') center/contain no-repeat;"></span>
+                <input type="file" class="form-control" id="asset_{{ asset.kind }}"
+                       name="asset_{{ asset.kind }}"
+                       accept="image/png,image/svg+xml,image/jpeg,image/webp">
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 mb-4">
+      <button type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-floppy-disk me-1"></i> Guardar
+      </button>
+      <button type="submit" class="btn btn-outline-danger" id="reset-btn"
+              formnovalidate
+              onclick="if (!confirm('Repor todos os valores e imagens por defeito? As imagens carregadas serão apagadas.')) return false; this.form.elements['action'].value = 'reset';">
+        <i class="fa-solid fa-rotate-left me-1"></i> Repor default
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  (function () {
+    function bindColor(pickerId, textId) {
+      var picker = document.getElementById(pickerId);
+      var text = document.getElementById(textId);
+      picker.addEventListener('input', function () {
+        text.value = picker.value;
+        updatePreview();
+      });
+      text.addEventListener('input', function () {
+        var v = text.value.trim();
+        if (v && v[0] !== '#') v = '#' + v;
+        if (/^#[0-9a-fA-F]{6}$/.test(v)) picker.value = v;
+        updatePreview();
+      });
+    }
+
+    function currentColor(textId, pickerId) {
+      var v = document.getElementById(textId).value.trim();
+      if (v && v[0] !== '#') v = '#' + v;
+      return /^#[0-9a-fA-F]{6}$/.test(v) ? v : document.getElementById(pickerId).value;
+    }
+
+    function updatePreview() {
+      var primary = currentColor('primary_color_text', 'primary_color');
+      var secondary = currentColor('secondary_color_text', 'secondary_color');
+      document.getElementById('swatch-primary').style.background = primary;
+      document.getElementById('swatch-secondary').style.background = secondary;
+      var btn = document.getElementById('preview-btn');
+      btn.style.background = primary;
+      btn.onmouseenter = function () { btn.style.background = secondary; };
+      btn.onmouseleave = function () { btn.style.background = primary; };
+    }
+
+    bindColor('primary_color', 'primary_color_text');
+    bindColor('secondary_color', 'secondary_color_text');
+    updatePreview();
+  })();
+</script>
+{% endblock %}
