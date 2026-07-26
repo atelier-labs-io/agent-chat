@@ -1,25 +1,23 @@
 .navbar-brand-image {
     width: 198px !important;
-    height: 68.9px !important;
+    height: auto !important;
     max-width: none !important;
     max-height: none !important;
-    /* Logo SVG usa currentColor (preto via <img>); inverte para branco na sidebar */
-    filter: invert(1);
 }
 
 .navbar-brand {
     padding: 1rem 0;
 }
 
-/* Botão primary customizado */
+/* Botão primary customizado — alinhado com a primary default do chat (#6366f1 → #4f46e5) */
 .btn-primary {
-    background-color: oklch(0.596 0.145 163.225) !important;
-    border-color: oklch(0.596 0.145 163.225) !important;
+    background-color: #6366f1 !important;
+    border-color: #6366f1 !important;
 }
 
 .btn-primary:hover {
-    background-color: oklch(0.536 0.145 163.225) !important;
-    border-color: oklch(0.536 0.145 163.225) !important;
+    background-color: #4f46e5 !important;
+    border-color: #4f46e5 !important;
 }
 
 /* Flash Messages - Toast Style */

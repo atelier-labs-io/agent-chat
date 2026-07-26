@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content="Agent Chat — Plataforma de Inteligência Artificial Conversacional" />
-    <link rel="icon" type="image/svg+xml" href="/app-icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,8 +34,8 @@
 
     <link rel="canonical" href="https://example.com/">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#475569">
-    <link rel="apple-touch-icon" href="/app-icon.svg">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="apple-touch-icon" href="/icon.svg">
 
     <script type="application/ld+json">
       {
@@ -75,6 +75,30 @@
         if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         }
+      })();
+      // Anti-flash de branding: aplica a última marca conhecida (cache local)
+      // antes do primeiro paint. O BrandingProvider revalida com o backend.
+      (function(){
+        try {
+          var raw = localStorage.getItem('branding:v1');
+          if (!raw) return;
+          var b = JSON.parse(raw);
+          if (b && b.css) {
+            var style = document.createElement('style');
+            style.id = 'branding-vars';
+            style.textContent = b.css;
+            document.head.appendChild(style);
+          }
+          if (b && b.appName) document.title = b.appName;
+          if (b && b.assets && b.assets.favicon) {
+            var links = document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]');
+            for (var i = 0; i < links.length; i++) links[i].setAttribute('href', b.assets.favicon);
+          }
+          if (b && b.colors && b.colors.primary) {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', b.colors.primary);
+          }
+        } catch (e) { /* cache corrompida — ignora */ }
       })();
     </script>
   </head>

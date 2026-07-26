@@ -5,6 +5,7 @@ import { Toaster } from 'sonner';
 // Context Providers
 import { AuthProvider } from '@/context/AuthContext';
 import { AgentProvider } from '@/context/AgentContext';
+import { BrandingProvider } from '@/context/BrandingContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 
 // Components
@@ -46,6 +47,7 @@ function App() {
   return (
     <Router>
       <ThemeProvider>
+      <BrandingProvider>
       <PageViewTracker />
       <AuthProvider>
         <AgentProvider>
@@ -148,6 +150,7 @@ function App() {
           </div>
         </AgentProvider>
       </AuthProvider>
+      </BrandingProvider>
       </ThemeProvider>
     </Router>
   );

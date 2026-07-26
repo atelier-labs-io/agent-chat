@@ -16,7 +16,7 @@ const LoadingSpinner = ({
 
   const spinner = (
     <div className={`flex flex-col items-center justify-center space-y-2 ${className}`}>
-      <Loader2 className={`animate-spin text-blue-600 ${sizeClasses[size]}`} />
+      <Loader2 className={`animate-spin text-primary ${sizeClasses[size]}`} />
       {text && (
         <p className="text-sm text-gray-600 animate-pulse">{text}</p>
       )}
