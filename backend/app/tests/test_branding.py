@@ -109,6 +109,24 @@ def test_asset_com_upload_devolve_bytes_e_etag(client, db):
     assert "immutable" in versioned.headers["cache-control"]
 
 
+def test_logo_scale_valida_e_expoe_no_payload(client, db):
+    # Sem configuração → 100%
+    assert client.get("/api/branding").json()["logo_scale"] == 100
+
+    BrandingService.upsert_settings(db, None, None, None, logo_scale="150")
+    data = client.get("/api/branding").json()
+    assert data["logo_scale"] == 150
+    assert data["configured"] is True
+
+    # Fora do intervalo ou não-inteiro → erro; vazio → None (=100%)
+    with pytest.raises(ValueError):
+        BrandingService.normalize_scale("30")
+    with pytest.raises(ValueError):
+        BrandingService.normalize_scale("abc")
+    assert BrandingService.normalize_scale("") is None
+    assert BrandingService.normalize_scale(150) == 150
+
+
 def test_theme_css_reflete_cores(client, db):
     assert client.get("/api/branding/theme.css").text == ""
 

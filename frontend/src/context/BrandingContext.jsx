@@ -63,6 +63,7 @@ export function BrandingProvider({ children }) {
         const next = {
           appName: data.app_name || null,
           colors: data.colors,
+          logoScale: data.logo_scale || 100,
           css: deriveBrandCss(data.colors?.primary, data.colors?.secondary),
           assets: {
             logo_light: absolute(data.assets?.logo_light),
@@ -95,6 +96,7 @@ export function BrandingProvider({ children }) {
     () => ({
       configured: Boolean(branding),
       appName: branding?.appName || DEFAULT_APP_NAME,
+      logoScale: branding?.logoScale || 100,
       logos: {
         light: branding?.assets?.logo_light || LogoLight,
         dark: branding?.assets?.logo_dark || LogoDark,

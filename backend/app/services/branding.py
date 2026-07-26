@@ -22,6 +22,10 @@ ALLOWED_MIMES = {
 
 MAX_ASSET_BYTES = 2 * 1024 * 1024  # 2 MB
 
+# Limites da escala de exibição dos logos (percentagem)
+LOGO_SCALE_MIN = 50
+LOGO_SCALE_MAX = 200
+
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 _STATICS_DIR = Path(__file__).resolve().parent.parent / "admin" / "statics"
@@ -61,6 +65,31 @@ class BrandingService:
         return value.lower()
 
     @staticmethod
+    def normalize_scale(value) -> Optional[int]:
+        """Escala dos logos em percentagem (50–200).
+
+        Devolve None para valores vazios (= 100%); levanta ValueError se
+        não for inteiro ou estiver fora do intervalo.
+        """
+        if value is None:
+            return None
+        value = str(value).strip()
+        if not value:
+            return None
+        try:
+            scale = int(value)
+        except ValueError as exc:
+            raise ValueError(
+                f"Tamanho dos logos inválido: {value!r}. Use um número inteiro."
+            ) from exc
+        if not LOGO_SCALE_MIN <= scale <= LOGO_SCALE_MAX:
+            raise ValueError(
+                "Tamanho dos logos fora do intervalo "
+                f"({LOGO_SCALE_MIN}–{LOGO_SCALE_MAX}%)."
+            )
+        return scale
+
+    @staticmethod
     def get_settings(db: Session) -> Optional[BrandSettings]:
         return db.query(BrandSettings).first()
 
@@ -70,9 +99,11 @@ class BrandingService:
         app_name: Optional[str],
         primary_color: Optional[str],
         secondary_color: Optional[str],
+        logo_scale: Optional[str] = None,
     ) -> BrandSettings:
         primary = BrandingService.normalize_hex(primary_color)
         secondary = BrandingService.normalize_hex(secondary_color)
+        scale = BrandingService.normalize_scale(logo_scale)
         app_name = (app_name or "").strip()[:120] or None
 
         settings = db.query(BrandSettings).first()
@@ -82,6 +113,7 @@ class BrandingService:
         settings.app_name = app_name
         settings.primary_color = primary
         settings.secondary_color = secondary
+        settings.logo_scale = scale
         db.commit()
         db.refresh(settings)
         return settings
@@ -166,6 +198,7 @@ class BrandingService:
                 settings.app_name
                 or settings.primary_color
                 or settings.secondary_color
+                or settings.logo_scale
             )
         )
         configured = has_settings or bool(assets)
@@ -177,6 +210,7 @@ class BrandingService:
                 "primary": settings.primary_color if settings else None,
                 "secondary": settings.secondary_color if settings else None,
             },
+            "logo_scale": (settings.logo_scale if settings else None) or 100,
             "assets": {**asset_urls, "version": max(versions) if versions else 0},
         }
 

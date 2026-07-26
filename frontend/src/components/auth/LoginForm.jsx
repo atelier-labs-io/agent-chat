@@ -85,7 +85,8 @@ const LoginForm = () => {
         <div className="flex items-center justify-center">
             <BrandLogo
               variant="auto"
-              className="h-24 w-auto max-w-[300px] object-contain mx-4 my-3"
+              size={96}
+              className="w-auto max-w-[300px] object-contain mx-4 my-3"
             />
           </div>
         <CardHeader className="space-y-1 text-center">

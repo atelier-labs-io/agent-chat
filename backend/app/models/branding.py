@@ -20,6 +20,8 @@ class BrandSettings(Base):
     app_name = Column(String(120), nullable=True)
     primary_color = Column(String(7), nullable=True)
     secondary_color = Column(String(7), nullable=True)
+    # Escala de exibição dos logos em percentagem (50–200); None = 100%
+    logo_scale = Column(Integer, nullable=True)
     created_at = Column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
