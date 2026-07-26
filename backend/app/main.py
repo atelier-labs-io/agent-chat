@@ -2,18 +2,20 @@ import logging
 import os
 import time
 
-from admin import create_admin
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.sessions import SessionMiddleware
 
+from admin import create_admin
 from routes.agent import router, suggestion_router, user_agent_router
-from routes.auth import router as auth_router
-from routes.chat import router as chat_router
-from routes.group import router as group_router, user_group_router
 from routes.analytics import router as analytics_router
+from routes.auth import router as auth_router
+from routes.branding import router as branding_router
+from routes.chat import router as chat_router
+from routes.group import router as group_router
+from routes.group import user_group_router
 from routes.message_feedback import router as message_feedback_router
 
 # Configuração de logging
@@ -124,6 +126,8 @@ app.include_router(user_group_router)
 app.include_router(message_feedback_router)
 
 app.include_router(analytics_router)
+
+app.include_router(branding_router)
 
 
 # Rota de health check

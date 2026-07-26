@@ -2,9 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bot, Shield, Zap, MessageSquare, Sparkles, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import Logo from '@/assets/logo-dark.svg';
-import Logo2 from '@/assets/logo-light.svg';
-import AI from '@/assets/bot-avatar.svg';
+import { useBranding } from '@/context/BrandingContext';
 
 
 const CHAT_SCRIPT = [
@@ -66,6 +64,7 @@ const useAnimatedChat = () => {
 
 const Home = () => {
   const { messages, typingRole } = useAnimatedChat();
+  const { appName, logos } = useBranding();
   const chatContainerRef = useRef(null);
 
   useEffect(() => {
@@ -77,12 +76,12 @@ const Home = () => {
   return (
     <main className="home-page min-h-screen w-full">
       {/* Navbar */}
-      <nav className="relative z-20 w-full px-6 py-5 border-b border-white/10">
+      <nav className="relative z-20 w-full px-6 py-5 border-b border-white/10 overflow-visible">
         <div className="max-w-6xl mx-auto flex items-center justify-center sm:justify-between">
           <img
-            src={Logo}
-            alt="Agent Chat"
-            className="h-24 w-auto"
+            src={logos.dark}
+            alt={appName}
+            className="h-40 w-auto -my-8"
           />
           <div className="hidden sm:flex items-center gap-4">
             <Link
@@ -153,15 +152,12 @@ const Home = () => {
               <div className="rounded-xl bg-gray-50 p-5 sm:p-6">
                 {/* Mock nav bar */}
                 <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-200">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100">
-                    <img src={AI} alt="Agent Chat" loading="lazy" className="h-8 w-8 shrink-0 rounded-full" />
-                  </div>
                   <span className="text-sm font-medium text-gray-700">
                     <img
-                      src={Logo2}
-                      alt="Agent Chat"
+                      src={logos.light}
+                      alt={appName}
                       loading="lazy"
-                      className="h-10 w-auto"
+                      className="h-20 w-auto -my-3"
                     />
                   </span>
                   <div className="flex gap-1.5 ml-auto">
@@ -181,7 +177,7 @@ const Home = () => {
                   {typingRole && (
                     <div className={`flex items-start gap-3 ${typingRole === 'user' ? 'justify-end' : ''}`}>
                       {typingRole === 'bot' && (
-                        <img src={AI} alt="Agent Chat" className="h-8 w-8 shrink-0 rounded-full" />
+                        <img src={logos.icon} alt={appName} className="h-8 w-8 shrink-0 rounded-full" />
                       )}
                       <div className={`rounded-lg px-4 py-3 text-sm ${
                         typingRole === 'bot'
@@ -202,7 +198,7 @@ const Home = () => {
                 {/* Mock input */}
                 <div className="mt-5 flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3">
                   <MessageSquare className="h-4 w-4 text-gray-400" />
-                  <span className="text-sm text-gray-400">Pergunte ao Agent Chat...</span>
+                  <span className="text-sm text-gray-400">Pergunte ao {appName}...</span>
                   <div className="ml-auto flex h-7 w-7 items-center justify-center rounded-md bg-primary">
                     <Send className="h-3.5 w-3.5 text-white" />
                   </div>
@@ -244,16 +240,18 @@ const Home = () => {
 
       {/* Footer */}
       <footer className="relative z-10 px-6 py-8 text-center text-sm text-gray-500 border-t border-white/10">
-        Agent Chat &copy; {new Date().getFullYear()}. Todos os direitos reservados.
+        {appName} &copy; {new Date().getFullYear()}. Todos os direitos reservados.
       </footer>
     </main>
   );
 };
 
-const ChatBubble = ({ role, text }) => (
+const ChatBubble = ({ role, text }) => {
+  const { appName, logos } = useBranding();
+  return (
   <div className={`flex items-start gap-3 ${role === 'user' ? 'justify-end' : ''} animate-[fadeSlideIn_0.3s_ease-out]`}>
     {role === 'bot' && (
-      <img src={AI} alt="Agent Chat" className="h-8 w-8 shrink-0 rounded-full" />
+      <img src={logos.icon} alt={appName} className="h-8 w-8 shrink-0 rounded-full" />
     )}
     {role === 'user' && (
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-white text-xs font-bold order-last">
@@ -268,7 +266,8 @@ const ChatBubble = ({ role, text }) => (
       {text}
     </div>
   </div>
-);
+  );
+};
 
 const FeatureCard = ({ icon, title, description }) => (
   <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 transition-all hover:border-primary/30 hover:bg-white/[0.07] hover:-translate-y-1">
