@@ -238,7 +238,7 @@ class GroupService:
 
     @staticmethod
     def get_group_user_ids(db: Session, group_id: int) -> list[int]:
-        """Retorna os IDs de todos os utilizadores de um grupo"""
+        """Retorna os IDs de todos os usuários de um grupo"""
         user_groups = (
             db.query(UserGroup.user_id).filter(UserGroup.group_id == group_id).all()
         )

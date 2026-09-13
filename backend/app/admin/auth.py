@@ -48,11 +48,11 @@ class AdminAuthBackend(AuthenticationBackend):
             if not user.is_admin:
                 add_login_error(
                     request,
-                    "Acesso negado. Apenas administradores podem aceder ao painel de administração.",
+                    "Acesso negado. Apenas administradores podem acessar o painel de administração.",
                 )
                 return False
 
-            # Login bem sucedido - cria token JWT para sessão
+            # Login bem-sucedido - cria token JWT para a sessão
             token = AuthService.create_access_token(
                 data={"sub": username, "user_id": user.id}
             )

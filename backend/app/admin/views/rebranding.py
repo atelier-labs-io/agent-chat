@@ -1,6 +1,6 @@
 """
 Área de Rebranding — permite trocar nome, cores e imagens de marca
-sem tocar em código nem fazer rebuild.
+sem mexer no código nem fazer rebuild.
 """
 
 import json
@@ -86,7 +86,7 @@ class RebrandingView(BaseView):
 
         if action == "reset":
             BrandingService.reset(db)
-            _flash(request, "Branding reposto para os valores por defeito.")
+            _flash(request, "Branding restaurado para os valores padrão.")
             return redirect
 
         try:
@@ -112,7 +112,7 @@ class RebrandingView(BaseView):
             _flash(request, str(exc), category="error")
             return redirect
 
-        message = "Branding guardado."
+        message = "Branding salvo."
         if updated:
             message += f" Imagens atualizadas: {', '.join(updated)}."
         _flash(request, message)

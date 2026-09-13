@@ -5,9 +5,9 @@ import { toast } from 'sonner';
 import { apiService } from '@/services/api';
 
 const ACTION_LABEL = {
-  thumbs_up: 'Feedback positivo registado',
-  thumbs_down: 'Feedback negativo registado',
-  regenerate: 'Pedido de regeneração registado',
+  thumbs_up: 'Feedback positivo registrado',
+  thumbs_down: 'Feedback negativo registrado',
+  regenerate: 'Solicitação de regeneração registrado',
 };
 
 const NEGATIVE_TAGS = [
@@ -103,7 +103,7 @@ export function MessageActions({
 
   const recordFeedback = (action, metadata) => {
     if (!agentId || !sessionId || !messageRef) {
-      toast.error('Não foi possível registar feedback (sessão indisponível)');
+      toast.error('Não foi possível registrar feedback (sessão indisponível)');
       return Promise.reject(new Error('missing_context'));
     }
     return apiService.feedback
@@ -117,12 +117,12 @@ export function MessageActions({
         metadata: metadata || null,
       })
       .then((res) => {
-        toast.success(ACTION_LABEL[action] || 'Feedback registado');
+        toast.success(ACTION_LABEL[action] || 'Feedback registrado');
         return res;
       })
       .catch((err) => {
         console.warn('feedback.record failed', err?.message || err);
-        toast.error(err?.message || 'Falha ao registar feedback');
+        toast.error(err?.message || 'Falha ao registrar feedback');
         throw err;
       });
   };
@@ -136,7 +136,7 @@ export function MessageActions({
       setComment('');
       setShowCommentForm(true);
       setPendingDownId(null);
-      // Guarda o id retornado para enriquecer com metadata via PATCH no submit.
+      // Salva o id retornado para enriquecer com metadata via PATCH no submit.
       recordFeedback(action)
         .then((res) => {
           const id = res?.data?.id;
@@ -239,8 +239,8 @@ export function MessageActions({
     >
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
         <div>
-          <div style={{ fontSize: 13, fontWeight: 600 }}>O que correu mal?</div>
-          <div style={{ fontSize: 11, color: 'var(--foreground-subtle)' }}>Opcional — ajuda-nos a melhorar.</div>
+          <div style={{ fontSize: 13, fontWeight: 600 }}>O que deu errado?</div>
+          <div style={{ fontSize: 11, color: 'var(--foreground-subtle)' }}>Opcional — nos ajuda a melhorar.</div>
         </div>
         <button
           onClick={() => setShowCommentForm(false)}
@@ -268,7 +268,7 @@ export function MessageActions({
       <textarea
         className="gc-feedback-textarea"
         rows={3}
-        placeholder="Conte-nos mais (opcional)…"
+        placeholder="Conte mais para a gente (opcional)…"
         value={comment}
         onChange={(e) => setComment(e.target.value.slice(0, COMMENT_MAX))}
         maxLength={COMMENT_MAX}
@@ -293,7 +293,7 @@ export function MessageActions({
               cursor: 'pointer',
             }}
           >
-            Saltar
+            Pular
           </button>
           <button
             onClick={handleSubmitComment}
@@ -310,7 +310,7 @@ export function MessageActions({
               opacity: (!selectedTags.length && !comment.trim()) ? 0.5 : 1,
             }}
           >
-            {submittingComment ? 'A enviar…' : 'Enviar'}
+            {submittingComment ? 'Enviando…' : 'Enviar'}
           </button>
         </div>
       </div>

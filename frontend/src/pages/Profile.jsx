@@ -66,7 +66,7 @@ const Profile = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="last_name">Apelido</Label>
+                <Label htmlFor="last_name">Sobrenome</Label>
                 <Input
                   id="last_name"
                   value={profileData.last_name}

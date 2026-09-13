@@ -35,7 +35,7 @@ def _resolve_window(window: str) -> tuple[datetime, datetime, Optional[int]]:
     days = WINDOW_DAYS.get(window)
     end = datetime.now(timezone.utc)
     if days is None:
-        # "all" — usa um valor remoto para o "início" mas mantém datas válidas.
+        # "all" — usa um valor antigo para o "início", mas mantém datas válidas.
         start = datetime(2000, 1, 1, tzinfo=timezone.utc)
     else:
         start = end - timedelta(days=days)

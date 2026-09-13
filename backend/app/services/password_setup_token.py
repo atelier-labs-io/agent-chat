@@ -21,7 +21,7 @@ class PasswordSetupTokenService:
 
     @staticmethod
     def create_token(db: Session, user_id: int) -> PasswordSetupToken:
-        """Cria token de ativação, invalidando tokens anteriores do utilizador"""
+        """Cria token de ativação, invalidando tokens anteriores do usuário"""
         # Invalida tokens anteriores
         PasswordSetupTokenService.invalidate_all_for_user(db, user_id)
 
@@ -67,7 +67,7 @@ class PasswordSetupTokenService:
 
     @staticmethod
     def invalidate_all_for_user(db: Session, user_id: int) -> None:
-        """Invalida todos os tokens ativos do utilizador"""
+        """Invalida todos os tokens ativos do usuário"""
         db.query(PasswordSetupToken).filter(
             PasswordSetupToken.user_id == user_id,
             PasswordSetupToken.is_used == False,

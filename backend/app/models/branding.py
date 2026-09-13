@@ -20,7 +20,7 @@ class BrandSettings(Base):
     app_name = Column(String(120), nullable=True)
     primary_color = Column(String(7), nullable=True)
     secondary_color = Column(String(7), nullable=True)
-    # Escala de exibição dos logos em percentagem (50–200); None = 100%
+    # Escala de exibição dos logos em porcentagem (50–200); None = 100%
     logo_scale = Column(Integer, nullable=True)
     created_at = Column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -37,13 +37,13 @@ class BrandSettings(Base):
 
 
 class BrandAsset(Base):
-    """Imagem de marca carregada pelo admin (logo_light, logo_dark, icon, favicon)."""
+    """Imagem de marca enviada pelo admin (logo_light, logo_dark, icon, favicon)."""
 
     __tablename__ = "brand_assets"
 
     id = Column(Integer, primary_key=True, index=True)
     kind = Column(String(32), unique=True, index=True, nullable=False)
-    # deferred: os bytes só são carregados quando acedidos explicitamente
+    # deferred: os bytes só são carregados quando acessados explicitamente
     content = deferred(Column(LargeBinary, nullable=False))
     mime = Column(String(64), nullable=False)
     size = Column(Integer, nullable=False)

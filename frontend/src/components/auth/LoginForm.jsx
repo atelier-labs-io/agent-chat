@@ -21,11 +21,11 @@ const loginSchema = z.object({
   email: z
     .string()
     .min(1, 'O email é obrigatório')
-    .email('Introduza um email válido'),
+    .email('Digite um email válido'),
   password: z
     .string()
-    .min(1, 'A palavra-passe é obrigatória')
-    .min(6, 'A palavra-passe deve ter pelo menos 6 caracteres'),
+    .min(1, 'A senha é obrigatória')
+    .min(6, 'A senha deve ter pelo menos 6 caracteres'),
 });
 
 const LoginForm = () => {
@@ -94,7 +94,7 @@ const LoginForm = () => {
             Bem-vindo
           </CardTitle>
           <CardDescription className="text-muted-foreground">
-            Introduza as suas credenciais para aceder ao {appName}
+            Informe suas credenciais para acessar o {appName}
           </CardDescription>
         </CardHeader>
 
@@ -123,14 +123,14 @@ const LoginForm = () => {
             {/* Campo Senha */}
             <div className="space-y-2">
               <Label htmlFor="password" className="text-sm font-medium">
-                Palavra-Passe
+                Senha
               </Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-3 h-4 w-4 text-foreground-subtle" />
                 <Input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Digite a sua palavra-passe"
+                  placeholder="Digite sua senha"
                   className={`pl-10 pr-10 futuristic-input ${errors.password ? 'border-red-500' : ''}`}
                   {...register('password')}
                   {...shiftEnterProps}
@@ -161,7 +161,7 @@ const LoginForm = () => {
                 to="/forgot-password"
                 className="text-sm text-primary hover:text-primary-hover hover:underline"
               >
-                Esqueceu-se da sua palavra-passe?
+                Esqueceu sua senha?
               </Link>
             </div>
           </CardContent>

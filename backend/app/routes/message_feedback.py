@@ -33,10 +33,10 @@ async def record_message_feedback(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    """Regista feedback do utilizador sobre uma mensagem do agente.
+    """Registra feedback do usuário sobre uma mensagem do agente.
 
     Aceita ações `thumbs_up`, `thumbs_down` ou `regenerate`.
-    O texto da resposta do agente é truncado a 4000 caracteres.
+    O texto da resposta do agente é truncado em 4000 caracteres.
     """
     if not AgentService.user_has_agent_access(db, current_user.id, payload.agent_id):
         raise HTTPException(
@@ -58,7 +58,7 @@ async def update_message_feedback(
     current_user: User = Depends(get_current_active_user),
 ):
     """Atualiza o `metadata` de uma linha de feedback existente.
-    Apenas o autor (user_id) pode atualizar a sua própria linha."""
+    Apenas o autor (user_id) pode atualizar sua própria linha."""
     feedback = MessageFeedbackService.update_metadata(
         db, feedback_id, current_user.id, payload.metadata
     )
@@ -76,8 +76,8 @@ async def list_my_feedback_for_session(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    """Devolve mapa {message_ref: action} com o último feedback (thumbs)
-    deixado pelo utilizador autenticado na sessão indicada."""
+    """Retorna mapa {message_ref: action} com o último feedback (thumbs)
+    deixado pelo usuário autenticado na sessão indicada."""
     return MessageFeedbackService.list_user_session(
         db, current_user.id, external_session_id
     )

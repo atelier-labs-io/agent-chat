@@ -18,7 +18,7 @@ class UserAgentAdmin(ModelView, model=UserAgent):
     ]
 
     column_labels = {
-        UserAgent.user_name: "Utilizador",
+        UserAgent.user_name: "Usuário",
         UserAgent.agent_name: "Agente",
     }
 

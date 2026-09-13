@@ -7,11 +7,11 @@ import BrandLogo from '@/components/common/BrandLogo';
 
 
 const CHAT_SCRIPT = [
-  { role: 'bot', text: 'Olá! Sou o seu assistente. Como posso ajudar hoje?' },
-  { role: 'user', text: 'Podes resumir os dados do último relatório?' },
-  { role: 'bot', text: 'Claro. O relatório indica um aumento de 12% nos pedidos no último trimestre, com maior crescimento na região norte. Posso detalhar por categoria se quiser.' },
-  { role: 'user', text: 'Sim, mostra os principais destaques.' },
-  { role: 'bot', text: 'Os três principais destaques são: aumento de 18% em pedidos recorrentes, redução de 7% no tempo médio de resposta e melhoria de 9% na satisfação dos utilizadores.' },
+  { role: 'bot', text: 'Olá! Sou seu assistente. Como posso ajudar hoje?' },
+  { role: 'user', text: 'Você pode resumir os dados do último relatório?' },
+  { role: 'bot', text: 'Claro. O relatório indica um aumento de 12% nos pedidos no último trimestre, com maior crescimento na região norte. Posso detalhar por categoria, se quiser.' },
+  { role: 'user', text: 'Sim, mostre os principais destaques.' },
+  { role: 'bot', text: 'Os três principais destaques são: aumento de 18% em pedidos recorrentes, redução de 7% no tempo médio de resposta e melhoria de 9% na satisfação dos usuários.' },
 ];
 
 const TYPING_DURATION = 1400;
@@ -89,7 +89,7 @@ const Home = () => {
               to="/login"
               className="text-base text-gray-300 hover:text-white transition-colors"
             >
-              Iniciar Sessão
+              Entrar
             </Link>
           </div>
         </div>
@@ -113,7 +113,7 @@ const Home = () => {
             {/* Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm text-primary backdrop-blur-sm">
               <Sparkles className="h-4 w-4" />
-              <span>Assistente inteligente para a sua equipa</span>
+              <span>Assistente inteligente para a sua equipe</span>
             </div>
 
             {/* Heading */}
@@ -123,7 +123,7 @@ const Home = () => {
 
             {/* Description */}
             <p className="text-lg text-gray-400 leading-relaxed mb-8 max-w-lg">
-              Agentes especializados num único assistente. Foco em otimizar processos, responder a questões e apoiar decisões — adaptável a qualquer área da sua organização.
+              Agentes especializados em um único assistente. Foco em otimizar processos, responder a perguntas e apoiar decisões — adaptável a qualquer área da sua organização.
             </p>
 
             {/* Category tags */}
@@ -217,7 +217,7 @@ const Home = () => {
       <section className="relative z-10 px-6 py-16 border-t border-white/10">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-white text-center mb-12">
-            Desbloqueie o futuro da sua equipa
+            Desbloqueie o futuro da sua equipe
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <FeatureCard
@@ -228,12 +228,12 @@ const Home = () => {
             <FeatureCard
               icon={<Shield className="h-6 w-6 text-primary" />}
               title="Seguro e Privado"
-              description="Autenticação robusta e controlo de acesso por utilizador."
+              description="Autenticação robusta e controle de acesso por usuário."
             />
             <FeatureCard
               icon={<Zap className="h-6 w-6 text-primary" />}
               title="Rápido e Eficiente"
-              description="Respostas instantâneas para otimizar o seu fluxo de trabalho diário."
+              description="Respostas instantâneas para otimizar seu fluxo de trabalho diário."
             />
           </div>
         </div>

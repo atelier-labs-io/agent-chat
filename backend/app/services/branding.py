@@ -1,6 +1,6 @@
 """
 Serviço de branding dinâmico — settings (nome + cores) e assets (imagens)
-persistidos em base de dados, com fallback para os ficheiros estáticos.
+persistidos no banco de dados, com fallback para os arquivos estáticos.
 """
 
 import re
@@ -22,7 +22,7 @@ ALLOWED_MIMES = {
 
 MAX_ASSET_BYTES = 2 * 1024 * 1024  # 2 MB
 
-# Limites da escala de exibição dos logos (percentagem)
+# Limites da escala de exibição dos logos (porcentagem)
 LOGO_SCALE_MIN = 50
 LOGO_SCALE_MAX = 200
 
@@ -30,7 +30,7 @@ HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 _STATICS_DIR = Path(__file__).resolve().parent.parent / "admin" / "statics"
 
-# Ficheiros servidos quando o kind não tem upload em DB (defaults atuais)
+# Arquivos servidos quando o kind não tem upload no banco (defaults atuais)
 DEFAULT_ASSET_FILES = {
     "logo_light": _STATICS_DIR / "logo-light.png",
     "logo_dark": _STATICS_DIR / "logo-dark.png",
@@ -51,7 +51,7 @@ class BrandingService:
     def normalize_hex(value: Optional[str]) -> Optional[str]:
         """Normaliza uma cor hex ("#AABBCC" ou "AABBCC") para "#aabbcc".
 
-        Devolve None para valores vazios; levanta ValueError se inválida.
+        Retorna None para valores vazios; lança ValueError se inválida.
         """
         if value is None:
             return None
@@ -66,9 +66,9 @@ class BrandingService:
 
     @staticmethod
     def normalize_scale(value) -> Optional[int]:
-        """Escala dos logos em percentagem (50–200).
+        """Escala dos logos em porcentagem (50–200).
 
-        Devolve None para valores vazios (= 100%); levanta ValueError se
+        Retorna None para valores vazios (= 100%); lança ValueError se
         não for inteiro ou estiver fora do intervalo.
         """
         if value is None:
@@ -130,14 +130,14 @@ class BrandingService:
                 "Formato não suportado. Use PNG, SVG, JPEG ou WEBP."
             )
         if not content:
-            raise ValueError("Ficheiro vazio.")
+            raise ValueError("Arquivo vazio.")
         if len(content) > MAX_ASSET_BYTES:
             raise ValueError(
-                f"Ficheiro demasiado grande (máximo {MAX_ASSET_BYTES // (1024 * 1024)} MB)."
+                f"Arquivo muito grande (máximo {MAX_ASSET_BYTES // (1024 * 1024)} MB)."
             )
         if not _MAGIC_SNIFFERS[mime](content):
             raise ValueError(
-                "O conteúdo do ficheiro não corresponde ao formato declarado."
+                "O conteúdo do arquivo não corresponde ao formato declarado."
             )
 
         asset = db.query(BrandAsset).filter(BrandAsset.kind == kind).first()
@@ -153,7 +153,7 @@ class BrandingService:
 
     @staticmethod
     def get_asset(db: Session, kind: str) -> Optional[BrandAsset]:
-        """Devolve o asset com os bytes carregados (coluna deferred)."""
+        """Retorna o asset com os bytes carregados (coluna deferred)."""
         return (
             db.query(BrandAsset)
             .options(undefer(BrandAsset.content))
@@ -163,12 +163,12 @@ class BrandingService:
 
     @staticmethod
     def list_asset_meta(db: Session) -> dict[str, BrandAsset]:
-        """Metadados (sem bytes) de todos os assets carregados, por kind."""
+        """Metadados (sem bytes) de todos os assets enviados, por kind."""
         return {a.kind: a for a in db.query(BrandAsset).all()}
 
     @staticmethod
     def reset(db: Session) -> None:
-        """Apaga settings e assets — a app volta aos defaults estáticos."""
+        """Apaga settings e assets — o app volta aos defaults estáticos."""
         db.query(BrandAsset).delete()
         db.query(BrandSettings).delete()
         db.commit()

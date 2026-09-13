@@ -1,10 +1,10 @@
 # BRANDING — Pontos de customização do whitelabel
 
-Este documento lista todos os pontos onde a marca neutra "Agent Chat" deve ser substituída pela identidade do seu cliente. A base já vem com placeholders genéricos (logos SVG, paleta slate-blue, copy neutra em pt-PT).
+Este documento lista todos os pontos onde a marca neutra "Agent Chat" deve ser substituída pela identidade do seu cliente. A base já vem com placeholders genéricos (logos SVG, paleta slate-blue, copy neutra em pt-BR).
 
 ## 1. Nome da aplicação (texto exibido)
 
-Procure e substitua **"Agent Chat"** por o seu nome:
+Procure e substitua **"Agent Chat"** pelo seu nome:
 
 | Arquivo | O que aparece |
 |---|---|
@@ -22,7 +22,7 @@ Procure e substitua **"Agent Chat"** por o seu nome:
 
 ## 2. Logos / favicon / app icon
 
-Os ficheiros são **SVGs placeholder** com glyph genérico de chat. Para customizar, **substitua o conteúdo** mantendo os nomes:
+Os arquivos são **SVGs placeholder** com glyph genérico de chat. Para customizar, **substitua o conteúdo** mantendo os nomes:
 
 | Caminho | Onde aparece |
 |---|---|
@@ -79,27 +79,27 @@ Ainda no `global.css`, há valores em hex/rgba para gradientes e efeitos de fund
 `backend/app/services/email.py` — três tipos:
 - **Senha temporária** (`send_password_email`): assunto e corpo
 - **Ativação de conta** (`send_activation_email`): convite com link
-- **Recuperação de palavra-passe** (`send_recovery_email`)
+- **Recuperação de senha** (`send_recovery_email`)
 
-Ajuste o **`FOOTER`** para incluir a sua URL/contacto e o conteúdo dos textos. O idioma default é **pt-PT**.
+Ajuste o **`FOOTER`** para incluir sua URL/contato e o conteúdo dos textos. O idioma default é **pt-BR**.
 
 ## 6. Texto da landing (Home)
 
 `frontend/src/pages/Home.jsx` tem:
-- Mock de chat (`CHAT_SCRIPT`) — exemplos de Q&A genéricos sobre relatórios. Adapte para o seu domínio.
-- Hero: badge ("Assistente inteligente para a sua equipa"), heading e descrição.
+- Mock de chat (`CHAT_SCRIPT`) — exemplos de Q&A genéricos sobre relatórios. Adapte para seu domínio.
+- Hero: badge ("Assistente inteligente para sua equipe"), heading e descrição.
 - Tags de categoria: `['Suporte', 'Operações', 'Análise', 'Automação']`.
-- Section title: "Desbloqueie o futuro da sua equipa".
+- Section title: "Desbloqueie o futuro da sua equipe".
 - Cards de features (IA Conversacional / Seguro e Privado / Rápido e Eficiente).
 - Footer: "Agent Chat &copy; …".
 
 ## 7. Banco de dados
 
-`/.env.example` e `Makefile` referenciam `agent_chat` / `agent_chat_user` como nomes de exemplo. Se o seu ambiente real usa outros nomes, basta editar `agent.env`. **Não há migrations Alembic que criem a base** — só schema dentro dela.
+`/.env.example` e `Makefile` referenciam `agent_chat` / `agent_chat_user` como nomes de exemplo. Se seu ambiente real usa outros nomes, basta editar `agent.env`. **Não há migrations Alembic que criem a base** — só schema dentro dela.
 
-## 8. Identidade do utilizador (campos opcionais)
+## 8. Identidade do usuário (campos opcionais)
 
-A tabela `users` tem dois campos opcionais sem validação: `company_code` (até 6 chars) e `company_name` (até 255 chars). São puramente informativos — não há regex de marca. Use livremente para o seu domínio (ex: `tenant_id`, código de filial, etc.) ou ignore.
+A tabela `users` tem dois campos opcionais sem validação: `company_code` (até 6 chars) e `company_name` (até 255 chars). São puramente informativos — não há regex de marca. Use livremente para seu domínio (ex: `tenant_id`, código de filial, etc.) ou ignore.
 
 ## 9. Integrações analíticas (opcionais)
 

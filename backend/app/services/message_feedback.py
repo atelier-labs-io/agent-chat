@@ -39,7 +39,7 @@ class MessageFeedbackService:
         metadata: Optional[dict],
     ) -> Optional[MessageFeedback]:
         """Atualiza apenas o campo metadata da linha indicada, se pertencer
-        ao utilizador autenticado. Faz merge com metadata existente."""
+        ao usuário autenticado. Faz merge com o metadata existente."""
         feedback = (
             db.query(MessageFeedback)
             .filter(
@@ -62,7 +62,7 @@ class MessageFeedbackService:
     def list_user_session(
         db: Session, user_id: int, session_id: str
     ) -> dict[str, str]:
-        """Devolve {message_ref: latest_action} para o utilizador na sessão.
+        """Retorna {message_ref: latest_action} para o usuário na sessão.
         Apenas thumbs_up / thumbs_down (regenerate não conta como estado UI).
         """
         sub = (

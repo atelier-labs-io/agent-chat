@@ -34,7 +34,7 @@ const ChangePasswordDialog = ({ open, onClose }) => {
             Alteração de Senha Necessária
           </DialogTitle>
           <DialogDescription className="text-center pt-2 text-base">
-            Por motivos de segurança, é necessário que altere a sua senha.
+            Por motivos de segurança, é necessário que você altere sua senha.
             Recomendamos que faça esta alteração o mais breve possível para
             garantir a segurança da sua conta.
           </DialogDescription>

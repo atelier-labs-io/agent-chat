@@ -1,7 +1,7 @@
 import os
 
 # Env mínimo antes de qualquer import da app (config/database.py cria o engine
-# no import; a ligação só acontece quando é usada, e os testes fazem override).
+# no import; a conexão só acontece quando é usada, e os testes fazem override).
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost:5999/test")
 os.environ.setdefault("SECRET_KEY", "test-secret-key")
 

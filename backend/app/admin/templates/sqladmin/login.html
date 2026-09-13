@@ -7,26 +7,26 @@
         <img src="/api/branding/assets/logo_dark" alt="{{ admin.title }}" style="max-width: 280px; height: auto;">
       </div>
       <div class="mb-3">
-        <label class="form-label">Utilizador</label>
+        <label class="form-label">Usuário</label>
         {% if error %}
-        <input name="username" type="text" class="form-control is-invalid" placeholder="Introduza o utilizador"
+        <input name="username" type="text" class="form-control is-invalid" placeholder="Digite o usuário"
           autocomplete="off">
         <div class="invalid-feedback">{{ error }}</div>
         {% else %}
-        <input name="username" type="text" class="form-control" placeholder="Introduza o utilizador" autocomplete="off">
+        <input name="username" type="text" class="form-control" placeholder="Digite o usuário" autocomplete="off">
         {% endif %}
       </div>
       <div class="mb-2">
         <label class="form-label">
-          Palavra-Passe
+          Senha
         </label>
         <div class="input-group input-group-flat">
           {% if error %}
-          <input name="password" type="password" class="form-control is-invalid" placeholder="Introduza a palavra-passe"
+          <input name="password" type="password" class="form-control is-invalid" placeholder="Digite a senha"
             autocomplete="off">
           <div class="invalid-feedback">{{ error }}</div>
           {% else %}
-          <input name="password" type="password" class="form-control" placeholder="Introduza a palavra-passe" autocomplete="off">
+          <input name="password" type="password" class="form-control" placeholder="Digite a senha" autocomplete="off">
           {% endif %}
         </div>
       </div>

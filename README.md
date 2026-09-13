@@ -32,11 +32,11 @@ agent-chat/
 └── CLAUDE.md               # contexto técnico/arquitetural para Claude Code
 ```
 
-## Começar rápido (Docker)
+## Início rápido (Docker)
 
 ```bash
 cp .env.example agent.env
-# edite agent.env com as suas credenciais
+# edite agent.env com suas credenciais
 
 make dev          # postgres + backend + frontend
 make logs-backend # acompanhar logs
@@ -97,36 +97,36 @@ Ver [`.env.example`](./.env.example). Essenciais:
 | `AGENT_CHAT_API_URL` | URL do serviço de agente externo (proxy de chat) |
 | `AGENT_CHAT_TIMEOUT` | Timeout das chamadas ao agente externo |
 | `CORS_ORIGINS` | Lista JSON de origens permitidas (vazia → regex `.*` em dev) |
-| `EMAIL_ENABLED` | Liga envio de e-mails transacionais |
+| `EMAIL_ENABLED` | Habilita o envio de e-mails transacionais |
 | `FRONTEND_URL` | URL pública do frontend (fallback para o link "Ir para o Chat" no admin) |
 | `FRONTEND_URL_EMAIL` | URL pública do frontend (usada nos e-mails) |
 | `AGENT_APP_ENVIRONMENT` | `production` → `fastapi run` com workers; senão `fastapi dev` |
 | `AGENT_APP_NUMBER_WORKERS` | Nº de workers em produção (default 4) |
-| `VITE_API_URL` | URL do backend visto pelo frontend (cozinhado no bundle em build time) |
+| `VITE_API_URL` | URL do backend visto pelo frontend (embutido no bundle em build time) |
 | `VITE_GA_MEASUREMENT_ID` | (opcional) Google Analytics |
 | `VITE_CLARITY_PROJECT_ID` | (opcional) Microsoft Clarity |
 
 ## Arquitetura — visão rápida
 
-- **Auth**: JWT (HS256) — login, refresh, register, password setup tokens. `get_current_active_user` é a dependência partilhada.
-- **Chat**: o backend é um **proxy HTTP** para um serviço externo de agente (`AGENT_CHAT_API_URL`). Cada agente tem `app_name` + `api_token` na DB; o proxy injeta `Authorization: Bearer` e passa o utilizador como `user_id = email`.
+- **Auth**: JWT (HS256) — login, refresh, register, password setup tokens. `get_current_active_user` é a dependência compartilhada.
+- **Chat**: o backend é um **proxy HTTP** para um serviço externo de agente (`AGENT_CHAT_API_URL`). Cada agente tem `app_name` + `api_token` no banco; o proxy injeta `Authorization: Bearer` e passa o usuário como `user_id = email`.
 - **Admin**: SQLAdmin em `/admin`, exclusivo para `is_admin=True`. Reusa o JWT secret.
-- **SSO chat → admin**: o endpoint `POST /auth/admin-session` gera um cookie HttpOnly *stateless* (JWT 8 h) que o SQLAdmin reconhece em `authenticate()` — sem depender de estado em memória, sobrevive a restarts e múltiplos workers. A Origin do chat é gravada num cookie auxiliar `frontend_origin` para que o botão "Ir para o Chat" volte à URL correcta independentemente da porta de dev.
+- **SSO chat → admin**: o endpoint `POST /auth/admin-session` gera um cookie HttpOnly *stateless* (JWT 8 h) que o SQLAdmin reconhece em `authenticate()` — sem depender de estado em memória, sobrevive a restarts e múltiplos workers. A Origin do chat é gravada em um cookie auxiliar `frontend_origin` para que o botão "Ir para o Chat" volte à URL correta independentemente da porta de dev.
 - **Telemetria**: feedback (👍 / 👎 / regenerate + comentário) por mensagem AI; dashboard de analytics em `/analytics` (admin).
 
 ## Idioma
 
-UI, mensagens de erro e mensagens de commit estão em **pt-PT**. Mantenha quando contribuir.
+UI, mensagens de erro e mensagens de commit estão em **pt-BR**. Mantenha quando contribuir.
 
 ## Padrões de commit
 
-Conventional Commits em pt-PT: `feat(chat): …`, `fix(auth): …`, `chore(makefile): …`.
+Conventional Commits em pt-BR: `feat(chat): …`, `fix(auth): …`, `chore(makefile): …`.
 
 ## Contribuição
 
 1. Fork ou crie um branch (`git checkout -b feat/nova-funcionalidade`).
 2. Faça commits seguindo o padrão acima.
-3. Abra um Pull Request descrevendo o que mudou e porquê.
+3. Abra um Pull Request descrevendo o que mudou e por quê.
 
 ## Licença
 

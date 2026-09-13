@@ -53,13 +53,13 @@ class EmailService:
 
         text_body = (
             f"Olá {first_name},\n\n"
-            "Foi gerada uma nova senha de acesso para a sua conta no sistema Agent Chat.\n\n"
-            f"A sua nova senha temporária é: {password}\n\n"
-            "Importante: por razões de segurança, será solicitado que altere esta senha "
+            "Uma nova senha de acesso foi gerada para sua conta no sistema Agent Chat.\n\n"
+            f"Sua nova senha temporária é: {password}\n\n"
+            "Importante: por motivos de segurança, você precisará alterar esta senha "
             "no seu primeiro login.\n\n"
-            "Para aceder ao sistema, utilize o seguinte link:\n"
+            "Para acessar o sistema, use o seguinte link:\n"
             f"{frontend_url}\n\n"
-            "Se não solicitou esta alteração, por favor contacte o administrador."
+            "Se você não solicitou esta alteração, entre em contato com o administrador."
             f"{FOOTER}"
         )
 
@@ -82,12 +82,12 @@ class EmailService:
         text_body = (
             f"Olá {first_name},\n\n"
             "Bem-vindo ao sistema Agent Chat!\n\n"
-            "Foi criada uma conta para si. Para definir a sua palavra-passe, "
-            "aceda ao seguinte link:\n"
+            "Uma conta foi criada para você. Para definir sua senha, "
+            "acesse o seguinte link:\n"
             f"{activation_link}\n\n"
             "O link de ativação é válido por 48 horas. Após esse período, "
             "será necessário solicitar um novo link.\n\n"
-            "Se não solicitou esta conta, por favor ignore este email."
+            "Se você não solicitou esta conta, ignore este email."
             f"{FOOTER}"
         )
 
@@ -105,22 +105,22 @@ class EmailService:
         email: str, first_name: str, recovery_link: str
     ) -> bool:
         """
-        Envia email de recuperação de palavra-passe
+        Envia email de recuperação de senha
         """
         text_body = (
             f"Olá {first_name},\n\n"
-            "Recebemos um pedido para recuperar a sua palavra-passe no sistema Agent Chat.\n\n"
-            "Para definir uma nova palavra-passe, aceda ao seguinte link:\n"
+            "Recebemos uma solicitação para recuperar sua senha no sistema Agent Chat.\n\n"
+            "Para definir uma nova senha, acesse o seguinte link:\n"
             f"{recovery_link}\n\n"
             "O link de recuperação é válido por 48 horas. Após esse período, "
             "será necessário solicitar um novo link.\n\n"
-            "Se não solicitou esta recuperação, por favor ignore este email."
+            "Se você não solicitou esta recuperação, ignore este email."
             f"{FOOTER}"
         )
 
         try:
             result = _send_email(
-                email, "Recuperação de Palavra-passe - Agent Chat", text_body
+                email, "Recuperação de Senha - Agent Chat", text_body
             )
             if result:
                 logger.info(f"[EmailService] Email de recuperação enviado para {email}")

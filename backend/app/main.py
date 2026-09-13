@@ -34,7 +34,7 @@ app = FastAPI(
 
 # Configuração CORS — allow_origin_regex=".*" reflete qualquer Origin no header
 # (compatível com allow_credentials, ao contrário de allow_origins=["*"]).
-# Para restringir em produção, troca para allow_origins=[...] com a lista exata.
+# Para restringir em produção, troque para allow_origins=[...] com a lista exata.
 app.add_middleware(
     CORSMiddleware,
     allow_origin_regex=".*",
@@ -157,7 +157,7 @@ async def root():
     }
 
 
-# Configurações de segurança adiccionais
+# Configurações de segurança adicionais
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
     response = await call_next(request)

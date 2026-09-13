@@ -21,7 +21,7 @@
     <div class="card">
         <div class="card-body">
             <div class="d-flex align-items-center">
-                <div class="subheader">Utilizadores</div>
+                <div class="subheader">Usuários</div>
             </div>
             <div class="h1 mb-3">{{ stats.users_total }}</div>
             <div class="d-flex mb-2">
@@ -96,7 +96,7 @@
             <div class="row g-2">
                 <div class="col">
                     <a href="/admin/user/list" class="btn btn-primary w-100">
-                        <i class="fa-solid fa-users me-2"></i> Utilizadores
+                        <i class="fa-solid fa-users me-2"></i> Usuários
                     </a>
                 </div>
                 <div class="col">
@@ -127,7 +127,7 @@
 <div class="col-lg-6">
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title">Últimos Utilizadores Registados</h3>
+            <h3 class="card-title">Últimos Usuários Cadastrados</h3>
         </div>
         <div class="table-responsive">
             <table class="table card-table table-vcenter">
@@ -136,7 +136,7 @@
                         <th>Nome</th>
                         <th>Email</th>
                         <th>Data</th>
-                        <th>Estado</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -155,7 +155,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="text-muted text-center">Sem utilizadores registados</td>
+                        <td colspan="4" class="text-muted text-center">Nenhum usuário cadastrado</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -173,10 +173,10 @@
             <table class="table card-table table-vcenter">
                 <thead>
                     <tr>
-                        <th>Utilizador</th>
+                        <th>Usuário</th>
                         <th>Agente</th>
                         <th>Data</th>
-                        <th>Default</th>
+                        <th>Padrão</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -199,7 +199,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="text-muted text-center">Sem associações recentes</td>
+                        <td colspan="4" class="text-muted text-center">Nenhuma associação recente</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -219,7 +219,7 @@
                     <tr>
                         <th>Nome</th>
                         <th>Data</th>
-                        <th>Estado</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -237,7 +237,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="text-muted text-center">Sem agentes criados</td>
+                        <td colspan="4" class="text-muted text-center">Nenhum agente criado</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -257,7 +257,7 @@
                     <tr>
                         <th>Nome</th>
                         <th>Data</th>
-                        <th>Estado</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -275,7 +275,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="text-muted text-center">Sem grupos criados</td>
+                        <td colspan="4" class="text-muted text-center">Nenhum grupo criado</td>
                     </tr>
                     {% endfor %}
                 </tbody>

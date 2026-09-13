@@ -92,7 +92,7 @@ def test_asset_com_upload_devolve_bytes_e_etag(client, db):
     assert response.status_code == 200
     assert response.content == SVG_BYTES
     assert response.headers["content-type"].startswith("image/svg+xml")
-    # Sem ?v= (admin: logo_url, favicon, login) revalida por ETag para
+    # Sem ?v= (admin: logo_url, favicon, login) é revalidado por ETag para
     # refletir novos uploads sem hard reload
     assert response.headers["cache-control"] == "no-cache"
     # SVG público: nunca executar scripts

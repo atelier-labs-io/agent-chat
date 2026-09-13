@@ -3,7 +3,7 @@
  *
  * Converte as cores primária/secundária (hex, vindas do backend) em overrides
  * OKLCH dos tokens do global.css, seguindo as fórmulas documentadas em
- * REBRAND.md. O CSS gerado é injetado numa tag <style id="branding-vars">
+ * REBRAND.md. O CSS gerado é injetado em uma tag <style id="branding-vars">
  * (nunca via style inline no <html>, que sobreporia o bloco .dark).
  */
 
@@ -99,7 +99,7 @@ export function applyBrandCss(css) {
     tag.id = BRANDING_STYLE_ID;
   }
   // appendChild move a tag para o fim do <head> mesmo quando já existe —
-  // garante que fica depois de estilos injetados entretanto (Vite dev/HMR)
+  // garante que fica depois de estilos injetados nesse meio-tempo (Vite dev/HMR)
   document.head.appendChild(tag);
   tag.textContent = css;
 }
@@ -121,6 +121,6 @@ export function writeBrandingCache(data) {
       localStorage.removeItem(BRANDING_STORAGE_KEY);
     }
   } catch {
-    // localStorage indisponível (modo privado) — branding aplica-se na mesma
+    // localStorage indisponível (modo privado) — o branding é aplicado mesmo assim
   }
 }

@@ -19,12 +19,12 @@ const setupPasswordSchema = z
   .object({
     password: z
       .string()
-      .min(8, 'A palavra-passe deve ter pelo menos 8 caracteres')
-      .max(20, 'A palavra-passe deve ter no máximo 20 caracteres'),
-    confirmPassword: z.string().min(1, 'Confirme a sua palavra-passe'),
+      .min(8, 'A senha deve ter pelo menos 8 caracteres')
+      .max(20, 'A senha deve ter no máximo 20 caracteres'),
+    confirmPassword: z.string().min(1, 'Confirme sua senha'),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'As palavras-passe não coincidem',
+    message: 'As senhas não coincidem',
     path: ['confirmPassword'],
   });
 
@@ -78,10 +78,10 @@ const SetupPasswordForm = () => {
         password: data.password,
       });
       trackEvent('sign_up', { method: 'invite' });
-      toast.success('Palavra-passe definida com sucesso!');
+      toast.success('Senha definida com sucesso!');
       navigate('/login', { replace: true });
     } catch (error) {
-      toast.error(error.message || 'Erro ao definir palavra-passe');
+      toast.error(error.message || 'Erro ao definir senha');
     }
   };
 
@@ -104,7 +104,7 @@ const SetupPasswordForm = () => {
         <CardHeader className="space-y-1 text-center">
           <CardTitle className="text-2xl font-bold text-gray-900">Link Inválido</CardTitle>
           <CardDescription className="text-gray-600">
-            Este link de ativação é inválido ou já expirou. Por favor, contacte o administrador para
+            Este link de ativação é inválido ou já expirou. Por favor, entre em contato com o administrador para
             solicitar um novo link.
           </CardDescription>
         </CardHeader>
@@ -124,9 +124,9 @@ const SetupPasswordForm = () => {
           <BrandLogo variant="auto" size={80} className="w-auto max-w-[260px] object-contain m-4" />
         </div>
         <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold text-gray-900">Definir Palavra-Passe</CardTitle>
+          <CardTitle className="text-2xl font-bold text-gray-900">Definir Senha</CardTitle>
           <CardDescription className="text-gray-600">
-            Olá {tokenData?.first_name}, defina a sua palavra-passe para ativar a conta{' '}
+            Olá {tokenData?.first_name}, defina sua senha para ativar a conta{' '}
             <strong>{tokenData?.email}</strong>
           </CardDescription>
         </CardHeader>
@@ -147,7 +147,7 @@ const SetupPasswordForm = () => {
             {/* Password */}
             <div className="space-y-2">
               <Label htmlFor="password" className="text-sm font-medium">
-                Palavra-Passe
+                Senha
               </Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
@@ -174,14 +174,14 @@ const SetupPasswordForm = () => {
             {/* Confirm Password */}
             <div className="space-y-2">
               <Label htmlFor="confirmPassword" className="text-sm font-medium">
-                Confirmar Palavra-Passe
+                Confirmar Senha
               </Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                 <Input
                   id="confirmPassword"
                   type={showConfirm ? 'text' : 'password'}
-                  placeholder="Repita a palavra-passe"
+                  placeholder="Repita a senha"
                   className={`pl-10 pr-10 futuristic-input ${errors.confirmPassword ? 'border-red-500' : ''}`}
                   {...register('confirmPassword')}
                 />
@@ -204,12 +204,12 @@ const SetupPasswordForm = () => {
               {isSubmitting ? (
                 <>
                   <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
-                  A definir...
+                  Definindo...
                 </>
               ) : (
                 <>
                   <KeyRound className="mr-2 h-4 w-4" />
-                  Definir Palavra-Passe
+                  Definir Senha
                 </>
               )}
             </Button>

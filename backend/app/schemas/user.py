@@ -29,11 +29,11 @@ class UserCreate(BaseModel):
     @field_validator("last_name")
     def validate_last_name(cls, v):
         if len(v) < 3:
-            raise ValueError("Apelido deve ter pelo menos 3 caracteres")
+            raise ValueError("Sobrenome deve ter pelo menos 3 caracteres")
         if len(v) > 100:
-            raise ValueError("Apelido deve ter no máximo 100 caracteres")
+            raise ValueError("Sobrenome deve ter no máximo 100 caracteres")
         if not v.replace(" ", "").isalnum():
-            raise ValueError("Apelido deve conter apenas letras, números e espaços")
+            raise ValueError("Sobrenome deve conter apenas letras, números e espaços")
         return v
 
     @field_validator("password")
@@ -128,11 +128,11 @@ class UserUpdate(BaseModel):
     @field_validator("last_name")
     def validate_last_name(cls, v):
         if v and len(v) < 3:
-            raise ValueError("Apelido deve ter pelo menos 3 caracteres")
+            raise ValueError("Sobrenome deve ter pelo menos 3 caracteres")
         if v and len(v) > 100:
-            raise ValueError("Apelido deve ter no máximo 100 caracteres")
+            raise ValueError("Sobrenome deve ter no máximo 100 caracteres")
         if v and not v.replace(" ", "").isalnum():
-            raise ValueError("Apelido deve conter apenas letras, números e espaços")
+            raise ValueError("Sobrenome deve conter apenas letras, números e espaços")
         return v
 
     @field_validator("nif")

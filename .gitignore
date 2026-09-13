@@ -403,6 +403,6 @@ terraform.rc
 # Projeto específico
 # =====================================
 # Adicione arquivos específicos do seu projeto aqui
-# Código fonte do frontend apanhado por padrões genéricos acima (lib/, public)
+# Código fonte do frontend capturado por padrões genéricos acima (lib/, public)
 !frontend/src/lib/
 !frontend/public/

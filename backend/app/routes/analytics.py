@@ -28,8 +28,8 @@ async def get_dashboard(
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
 ):
-    """Devolve KPIs, ranking de agentes, série temporal, top utilizadores,
-    top empresas e contadores de governança para o período pedido."""
+    """Retorna KPIs, ranking de agentes, série temporal, top usuários,
+    top empresas e contadores de governança para o período solicitado."""
     return AnalyticsService.dashboard(
         db, window=window, agent_id=agent_id, company=company
     )
@@ -45,7 +45,7 @@ async def get_feedback_queue(
     agent_id: Optional[int] = Query(None),
     company: Optional[str] = Query(None),
     has_metadata: bool = Query(
-        False, description="Se true, devolve apenas itens com tags/comentário"
+        False, description="Se true, retorna apenas itens com tags/comentário"
     ),
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),

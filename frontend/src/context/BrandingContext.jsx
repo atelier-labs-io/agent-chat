@@ -21,7 +21,7 @@ const BrandingContext = createContext(null);
 
 const absolute = (url) => (url ? `${API_BASE_URL}${url}` : null);
 
-/** Aplica (ou repõe, com null) o branding no documento: CSS vars, título,
+/** Aplica (ou restaura, com null) o branding no documento: CSS vars, título,
  *  favicon e theme-color. O <style> injetado sobrepõe os tokens do global.css. */
 function applyDocumentBranding(branding) {
   applyBrandCss(branding?.css || '');
@@ -42,7 +42,7 @@ function applyDocumentBranding(branding) {
 }
 
 export function BrandingProvider({ children }) {
-  // Arranca com a cache local (já aplicada pelo script inline do index.html)
+  // Inicia com o cache local (já aplicado pelo script inline do index.html)
   const [branding, setBranding] = useState(readBrandingCache);
 
   useEffect(() => {
@@ -75,16 +75,16 @@ export function BrandingProvider({ children }) {
         };
 
         writeBrandingCache(next);
-        // Aplicar SEMPRE, mesmo com versão igual à da cache: a tag anti-flash
+        // Aplicar SEMPRE, mesmo com versão igual à do cache: a tag anti-flash
         // do index.html é injetada antes dos estilos do Vite e o CSS em cache
-        // pode estar num formato antigo — reaplicar corrige posição e conteúdo.
+        // pode estar em um formato antigo — reaplicar corrige posição e conteúdo.
         applyDocumentBranding(next);
         setBranding((current) =>
           current?.version === next.version ? current : next
         );
       })
       .catch(() => {
-        // Backend indisponível — mantém a cache/defaults já aplicados
+        // Backend indisponível — mantém o cache/defaults já aplicados
       });
 
     return () => {

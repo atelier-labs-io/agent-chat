@@ -201,7 +201,7 @@ const Analytics = () => {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
           <div>
             <h1 style={{ fontSize: 28, fontWeight: 700 }}>Análises</h1>
-            <p style={{ color: 'var(--foreground-muted)', fontSize: 14 }}>Métricas globais de utilização e qualidade.</p>
+            <p style={{ color: 'var(--foreground-muted)', fontSize: 14 }}>Métricas globais de uso e qualidade.</p>
           </div>
           <Link
             to="/chat"
@@ -268,7 +268,7 @@ const Analytics = () => {
               border: '1px solid var(--border)', minWidth: 200,
             }}
           />
-          {loading && <span style={{ fontSize: 12, color: 'var(--foreground-subtle)' }}>a carregar…</span>}
+          {loading && <span style={{ fontSize: 12, color: 'var(--foreground-subtle)' }}>Carregando…</span>}
         </Card>
 
         {/* KPIs */}
@@ -288,7 +288,7 @@ const Analytics = () => {
           />
           <KpiCard
             icon={ThumbsDown}
-            label="Polegares baixo"
+            label="Polegar para baixo"
             value={kpis?.thumbs_down ?? 0}
             sub="Avaliações negativas"
             accent="var(--danger)"
@@ -297,12 +297,12 @@ const Analytics = () => {
             icon={RefreshCw}
             label="Regenerações"
             value={kpis?.regenerate ?? 0}
-            sub="Pedidos de re-resposta"
+            sub="Solicitações de nova resposta"
             accent="var(--warning)"
           />
           <KpiCard
             icon={Users}
-            label="Utilizadores ativos"
+            label="Usuários ativos"
             value={kpis?.active_users ?? 0}
             sub={kpis ? `${formatDelta(kpis.active_users, kpis.active_users_prev)} vs período anterior` : '—'}
           />
@@ -350,7 +350,7 @@ const Analytics = () => {
         {/* Top users + Pharmacies */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 16, marginBottom: 18 }}>
           <Card>
-            <SectionTitle hint={`top ${topUsers.length}`}>Utilizadores mais ativos</SectionTitle>
+            <SectionTitle hint={`top ${topUsers.length}`}>Usuários mais ativos</SectionTitle>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 320, overflow: 'auto' }}>
               {topUsers.length === 0 && (
                 <div style={{ color: 'var(--foreground-subtle)', fontSize: 13, padding: 12 }}>Sem dados no período.</div>
@@ -389,7 +389,7 @@ const Analytics = () => {
                     <span style={{ fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.company_name}</span>
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--foreground-muted)', display: 'flex', gap: 10 }}>
-                    <span>{p.users} utilizadores</span>
+                    <span>{p.users} usuários</span>
                     <span style={{ fontWeight: 700, color: 'var(--foreground)' }}>{p.total} avaliações</span>
                   </div>
                 </div>
@@ -488,17 +488,17 @@ const Analytics = () => {
 
         {/* Governance */}
         <Card style={{ marginBottom: 18 }}>
-          <SectionTitle hint="estado atual do sistema">Governança</SectionTitle>
+          <SectionTitle hint="status atual do sistema">Governança</SectionTitle>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
             {governance && [
-              { label: 'Utilizadores', value: governance.users_total, sub: `${governance.users_active} ativos` },
+              { label: 'Usuários', value: governance.users_total, sub: `${governance.users_active} ativos` },
               { label: 'Admins', value: governance.users_admin },
               { label: 'Sem agente', value: governance.users_without_agent, warn: governance.users_without_agent > 0 },
-              { label: 'Devem trocar pwd', value: governance.users_must_change_password, warn: governance.users_must_change_password > 0 },
+              { label: 'Devem trocar a senha', value: governance.users_must_change_password, warn: governance.users_must_change_password > 0 },
               { label: 'Agentes ativos', value: governance.agents_total },
-              { label: 'Agentes sem users', value: governance.agents_without_users, warn: governance.agents_without_users > 0 },
+              { label: 'Agentes sem usuários', value: governance.agents_without_users, warn: governance.agents_without_users > 0 },
               { label: 'Grupos', value: governance.groups_total },
-              { label: 'Tokens setup pendentes', value: governance.pending_setup_tokens },
+              { label: 'Tokens de configuração pendentes', value: governance.pending_setup_tokens },
             ].map((g) => (
               <div key={g.label} style={{ padding: 12, borderRadius: 12, background: 'color-mix(in oklab, var(--surface) 50%, transparent)', border: '1px solid var(--border)' }}>
                 <div style={{ fontSize: 11, color: 'var(--foreground-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>{g.label}</div>
@@ -565,7 +565,7 @@ const Analytics = () => {
             </div>
           </div>
 
-          {queueLoading && <div style={{ fontSize: 12, color: 'var(--foreground-subtle)' }}>a carregar…</div>}
+          {queueLoading && <div style={{ fontSize: 12, color: 'var(--foreground-subtle)' }}>Carregando…</div>}
           {!queueLoading && queue.items.length === 0 && (
             <div style={{ fontSize: 13, color: 'var(--foreground-subtle)', padding: 12 }}>Nada para revisar 🎉</div>
           )}
@@ -589,7 +589,7 @@ const Analytics = () => {
                     {item.company_name && <><span>·</span><span>{item.company_name}</span></>}
                   </div>
                   <div style={{ fontSize: 11, color: 'var(--foreground-subtle)' }}>
-                    {new Date(item.created_at).toLocaleString('pt-PT')}
+                    {new Date(item.created_at).toLocaleString('pt-BR')}
                   </div>
                 </div>
                 {item.user_prompt && (
@@ -630,7 +630,7 @@ const Analytics = () => {
                     fontSize: 13, color: 'var(--foreground)',
                   }}>
                     <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--danger)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>
-                      Comentário do utilizador
+                      Comentário do usuário
                     </div>
                     <div style={{ fontStyle: 'italic' }}>“{item.metadata.comment}”</div>
                   </div>

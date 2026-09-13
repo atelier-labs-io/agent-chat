@@ -7,8 +7,8 @@
       <div class="col">
         <h2 class="page-title"><i class="fa-solid fa-palette me-2"></i>Rebranding</h2>
         <div class="text-muted mt-1">
-          Personalize o nome, as cores e as imagens da marca. As alterações aplicam-se
-          de imediato ao frontend e a este painel — sem rebuild.
+          Personalize o nome, as cores e as imagens da marca. As alterações são aplicadas
+          imediatamente ao frontend e a este painel — sem rebuild.
         </div>
       </div>
     </div>
@@ -21,8 +21,8 @@
   {% if logos_incomplete %}
   <div class="alert alert-warning" role="alert">
     <i class="fa-solid fa-triangle-exclamation me-1"></i>
-    Só um dos logos foi personalizado — o outro continua com o default, o que pode
-    misturar marcas entre o tema claro e o escuro. Carregue ambos os logos.
+    Só um dos logos foi personalizado — o outro continua com o padrão, o que pode
+    misturar marcas entre o tema claro e o escuro. Envie os dois logos.
   </div>
   {% endif %}
 
@@ -40,7 +40,7 @@
                      maxlength="120" placeholder="Agent Chat"
                      value="{{ settings.app_name or '' if settings else '' }}">
               <small class="form-hint">
-                Substitui o nome nos títulos, login, chat e rodapés. Vazio = default.
+                Substitui o nome nos títulos, login, chat e rodapés. Vazio = padrão.
               </small>
             </div>
 
@@ -53,7 +53,7 @@
                        pattern="^#?[0-9a-fA-F]{6}$" placeholder="#6366f1"
                        value="{{ settings.primary_color or '' if settings else '' }}">
               </div>
-              <small class="form-hint">Botões, links, focus e realces. Vazio = default.</small>
+              <small class="form-hint">Botões, links, foco e destaques. Vazio = padrão.</small>
             </div>
 
             <div class="mb-3">
@@ -74,7 +74,7 @@
                      min="50" max="200" step="5" placeholder="100"
                      value="{{ settings.logo_scale or '' if settings else '' }}">
               <small class="form-hint">
-                Escala os logos nos vários pontos da app (login, navbar, sidebar).
+                Ajusta a escala dos logos nos vários pontos do app (login, navbar, sidebar).
                 50–200; vazio = 100%. Útil quando a imagem tem muita margem ou fica pequena.
               </small>
             </div>
@@ -107,7 +107,7 @@
                 <span class="badge bg-green-lt">personalizado
                   ({{ asset.mime }}, {{ (asset.size / 1024) | round(1) }} KB)</span>
                 {% else %}
-                <span class="badge bg-secondary-lt">default</span>
+                <span class="badge bg-secondary-lt">padrão</span>
                 {% endif %}
               </label>
               <div class="d-flex align-items-center gap-3">
@@ -126,12 +126,12 @@
 
     <div class="d-flex gap-2 mb-4">
       <button type="submit" class="btn btn-primary">
-        <i class="fa-solid fa-floppy-disk me-1"></i> Guardar
+        <i class="fa-solid fa-floppy-disk me-1"></i> Salvar
       </button>
       <button type="submit" class="btn btn-outline-danger" id="reset-btn"
               formnovalidate
-              onclick="if (!confirm('Repor todos os valores e imagens por defeito? As imagens carregadas serão apagadas.')) return false; this.form.elements['action'].value = 'reset';">
-        <i class="fa-solid fa-rotate-left me-1"></i> Repor default
+              onclick="if (!confirm('Restaurar todos os valores e imagens padrão? As imagens enviadas serão excluídas.')) return false; this.form.elements['action'].value = 'reset';">
+        <i class="fa-solid fa-rotate-left me-1"></i> Restaurar padrão
       </button>
     </div>
   </form>

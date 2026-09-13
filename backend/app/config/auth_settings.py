@@ -1,5 +1,5 @@
 """
-Configurações de autenticação e email da aplicação.
+Configurações de autenticação e e-mail da aplicação.
 """
 
 import os
@@ -14,12 +14,12 @@ def _get_bool(key: str, default: str = "false") -> bool:
 
 
 def _require(key: str) -> str:
-    """Retorna o valor da variável de ambiente ou levanta erro se não definida."""
+    """Retorna o valor da variável de ambiente ou lança erro se não estiver definida."""
     value = os.getenv(key)
     if not value:
         raise RuntimeError(
             f"Variável de ambiente obrigatória '{key}' não está definida. "
-            f"Verifique o ficheiro .env ou as variáveis de ambiente do sistema."
+            f"Verifique o arquivo .env ou as variáveis de ambiente do sistema."
         )
     return value
 

@@ -74,7 +74,7 @@ class CustomAdmin(Admin):
             if not (parsed.scheme and parsed.netloc):
                 return ""
             if parsed.netloc == backend_netloc:
-                return ""  # aponta ao próprio backend → inútil
+                return ""  # aponta para o próprio backend → inútil
             return f"{parsed.scheme}://{parsed.netloc}"
 
         frontend_url = (
@@ -83,7 +83,7 @@ class CustomAdmin(Admin):
             or origin_from(os.getenv("FRONTEND_URL"))
         )
         if not frontend_url:
-            # Último recurso: mesmo hostname do backend mas porta Vite por defeito.
+            # Último recurso: mesmo hostname do backend, mas com a porta padrão do Vite.
             host_only = backend_netloc.split(":")[0]
             frontend_url = f"http://{host_only}:5173"
 

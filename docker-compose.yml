@@ -15,8 +15,8 @@ services:
       - agent.env
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    # Expor a porta só é necessário para ligar ferramentas externas (DBeaver, psql).
-    # Em produção, comentar para manter a BD apenas na rede interna.
+    # Expor a porta só é necessária para conectar ferramentas externas (DBeaver, psql).
+    # Em produção, comentar para manter o BD apenas na rede interna.
     ports:
       - "5432:5432"
     healthcheck:
@@ -48,7 +48,7 @@ services:
     networks:
       - agent-chat-network
     # NOTE: o bind-mount substitui o conteúdo da imagem em runtime. É necessário
-    # actualmente porque o Dockerfile do backend não faz COPY do código fonte.
+    # atualmente porque o Dockerfile do backend não faz COPY do código fonte.
     # Para um build de produção self-contained, remover este volume e adicionar
     # `COPY app/ /app/` ao backend/Dockerfile.
     volumes:
@@ -84,7 +84,7 @@ services:
     restart: unless-stopped
     logging: *default-logging
 
-  # Reverse proxy (opcional, activado com profile "proxy" — usado em `make prod`)
+  # Reverse proxy (opcional, ativado com profile "proxy" — usado em `make prod`)
   nginx:
     image: nginx:alpine
     container_name: agent-chat-proxy

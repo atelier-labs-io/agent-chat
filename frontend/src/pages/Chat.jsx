@@ -59,23 +59,23 @@ const Chat = () => {
   // Dynamic titles
   const dynamicTitles = [
     "Vamos conversar, {first_name}!",
-    "Como está hoje, {first_name}?",
+    "Como você está hoje, {first_name}?",
     "Bem-vindo de volta, {first_name}!",
     "Olá {first_name}, posso ajudar?",
     "Pronto para conversar, {first_name}?",
     "Seja bem-vindo, {first_name}!",
     "Conte comigo hoje, {first_name}!",
-    "Posso ajudá-lo, {first_name}?",
-    "Estou aqui para si, {first_name}!"
+    "Posso te ajudar, {first_name}?",
+    "Estou aqui para você, {first_name}!"
   ];
 
   const dynamicMessages = [
-    "a pensar...", "a processar...", "a reflectir...", "a analisar...",
-    "a conectar as peças...", "a organizar os pensamentos...",
-    "a compilar resposta...", "a verificar informações...",
-    "a tecer a resposta...", "a calibrar...",
-    "um momento...", "a trabalhar...", "em progresso...",
-    "a formular resposta..."
+    "pensando...", "processando...", "refletindo...", "analisando...",
+    "conectando as peças...", "organizando os pensamentos...",
+    "compilando a resposta...", "verificando informações...",
+    "elaborando a resposta...", "calibrando...",
+    "um momento...", "trabalhando...", "em andamento...",
+    "formulando a resposta..."
   ];
 
   const getRandomTitle = useCallback(() => {
@@ -117,7 +117,7 @@ const Chat = () => {
   const handleSessionSelect = async (selectedSessionId) => {
     try {
       setIsLoadingHistory(true);
-      setLoadingHistoryMessage('A carregar conversa...');
+      setLoadingHistoryMessage('Carregando conversa...');
       setError('');
       setCurrentTitle(getRandomTitle());
       setSessionInfo({ sessionId: selectedSessionId, shortSessionId: selectedSessionId.substring(0, 8) });
@@ -130,7 +130,7 @@ const Chat = () => {
         id: `history_${msg.id || index}`,
         text: msg.text,
         sender: msg.sender,
-        timestamp: msg.timestamp ? new Date(msg.timestamp).toLocaleTimeString('pt-PT', { hour12: false, hour: '2-digit', minute: '2-digit' }) : '',
+        timestamp: msg.timestamp ? new Date(msg.timestamp).toLocaleTimeString('pt-BR', { hour12: false, hour: '2-digit', minute: '2-digit' }) : '',
         isMarkdown: msg.isMarkdown || false
       }));
 
@@ -150,7 +150,7 @@ const Chat = () => {
     const initializeChat = async () => {
       try {
         setIsLoadingHistory(true);
-        setLoadingHistoryMessage('A iniciar nova sessão...');
+        setLoadingHistoryMessage('Iniciando nova sessão...');
         setError('');
         setCurrentTitle(getRandomTitle());
         setCurrentMessage(getRandomMessage());
@@ -175,7 +175,7 @@ const Chat = () => {
   const handleResetSession = async () => {
     try {
       setIsLoadingHistory(true);
-      setLoadingHistoryMessage('A iniciar nova sessão...');
+      setLoadingHistoryMessage('Iniciando nova sessão...');
       setError('');
       setCurrentTitle(getRandomTitle());
       setShowSuggestions(true);
@@ -214,7 +214,7 @@ const Chat = () => {
         id: Date.now() + 1,
         text: response.agent_response || response.message || response.answer || "Mensagem processada com sucesso!",
         sender: "contact",
-        timestamp: new Date().toLocaleTimeString('pt-PT', { hour12: false, hour: '2-digit', minute: '2-digit' }),
+        timestamp: new Date().toLocaleTimeString('pt-BR', { hour12: false, hour: '2-digit', minute: '2-digit' }),
         isMarkdown: !!response.agent_response
       };
       setMessages(prev => [...prev, apiMessage]);
@@ -224,7 +224,7 @@ const Chat = () => {
         id: Date.now() + 1,
         text: `Erro ao processar mensagem: ${err.message}`,
         sender: "contact",
-        timestamp: new Date().toLocaleTimeString('pt-PT', { hour12: false, hour: '2-digit', minute: '2-digit' })
+        timestamp: new Date().toLocaleTimeString('pt-BR', { hour12: false, hour: '2-digit', minute: '2-digit' })
       }]);
     } finally {
       setIsLoading(false);
@@ -240,7 +240,7 @@ const Chat = () => {
       id: Date.now(),
       text: messageText,
       sender: "user",
-      timestamp: new Date().toLocaleTimeString('pt-PT', { hour12: false, hour: '2-digit', minute: '2-digit' })
+      timestamp: new Date().toLocaleTimeString('pt-BR', { hour12: false, hour: '2-digit', minute: '2-digit' })
     };
 
     setMessages(prev => [...prev, userMessage]);
@@ -283,7 +283,7 @@ const Chat = () => {
       .listForSession(sessionInfo.sessionId)
       .then((res) => {
         if (cancelled) return;
-        // backend devolve "thumbs_up"/"thumbs_down"; UI usa "up"/"down".
+        // backend retorna "thumbs_up"/"thumbs_down"; UI usa "up"/"down".
         const normalized = {};
         Object.entries(res.data || {}).forEach(([ref, action]) => {
           if (action === 'thumbs_up') normalized[ref] = 'up';
@@ -450,7 +450,7 @@ const Chat = () => {
                 }}>
                   <RefreshCw size={14} style={{ animation: 'spin 1s linear infinite', color: 'var(--primary)' }} />
                   <span style={{ color: 'var(--primary)' }}>
-                    {isLoadingHistory ? loadingHistoryMessage : (currentMessage || 'A iniciar sessão...')}
+                    {isLoadingHistory ? loadingHistoryMessage : (currentMessage || 'Iniciando sessão...')}
                   </span>
                 </div>
               )}
@@ -600,7 +600,7 @@ const Chat = () => {
                     <div className="gc-bubble" style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
                       <span className="gc-typing"><span /><span /><span /></span>
                       <span style={{ color: 'var(--foreground-muted)', fontSize: 14, fontStyle: 'italic' }}>
-                        {currentLoadingMessage || 'a pensar...'}
+                        {currentLoadingMessage || 'pensando...'}
                       </span>
                     </div>
                   </div>
@@ -639,7 +639,7 @@ const Chat = () => {
                 onFocus={() => setComposerFocused(true)}
                 onBlur={() => setComposerFocused(false)}
                 onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendMessage(); } }}
-                placeholder={isConnected ? `Pergunte ao ${appName}…` : "Aguarde pela conexão..."}
+                placeholder={isConnected ? `Pergunte ao ${appName}…` : "Aguardando conexão..."}
                 rows={1}
                 disabled={isLoading || isLoadingHistory || !isConnected}
               />

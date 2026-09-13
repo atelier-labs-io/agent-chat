@@ -193,7 +193,7 @@ const LeftSidebar = ({
             <input
               value={filter}
               onChange={e => setFilter(e.target.value)}
-              placeholder="Procurar conversas"
+              placeholder="Buscar conversas"
               style={{
                 flex: 1, border: 0, outline: 0, background: 'transparent',
                 font: 'inherit', fontSize: 13, color: 'var(--foreground)',
@@ -224,14 +224,14 @@ const LeftSidebar = ({
           {isLoadingSessions && (
             <div style={{ padding: 24, textAlign: 'center', fontSize: 12, color: 'var(--foreground-subtle)' }}>
               <RefreshCw size={16} style={{ animation: 'spin 1s linear infinite', marginBottom: 8 }} />
-              <div>A carregar conversas...</div>
+              <div>Carregando conversas...</div>
             </div>
           )}
 
           {!isLoadingSessions && !error && filtered.length === 0 && (
             <div style={{ padding: 24, textAlign: 'center', fontSize: 12, color: 'var(--foreground-subtle)' }}>
               <MessageSquare size={24} style={{ margin: '0 auto 8px', opacity: 0.4 }} />
-              <div>{filter ? 'Sem resultados' : 'Sem conversas'}</div>
+              <div>{filter ? 'Nenhum resultado' : 'Nenhuma conversa'}</div>
             </div>
           )}
 
@@ -297,7 +297,7 @@ const LeftSidebar = ({
                 </Link>
               )}
               <Link to="/account" onClick={() => setMenuOpen(false)} className="gc-menu-item" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <KeyRound size={15} /> Alterar palavra-passe
+                <KeyRound size={15} /> Alterar senha
               </Link>
               {user?.is_admin && (
                 <button className="gc-menu-item" onClick={() => { setMenuOpen(false); handleOpenAdmin(); }}>
@@ -323,7 +323,7 @@ const LeftSidebar = ({
 
               <div className="gc-menu-separator" />
               <button className="gc-menu-item" onClick={() => { setMenuOpen(false); handleLogout(); }} style={{ color: 'var(--danger)' }}>
-                <LogOut size={15} /> Terminar sessão
+                <LogOut size={15} /> Sair
               </button>
             </div>
           )}

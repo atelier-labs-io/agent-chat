@@ -29,7 +29,7 @@ async def get_branding(response: Response, db: Session = Depends(get_db)):
 async def get_branding_asset(
     kind: str, request: Request, db: Session = Depends(get_db)
 ):
-    """Imagem de marca: bytes da DB se carregada, senão o ficheiro default."""
+    """Imagem de marca: bytes do banco se enviada, senão o arquivo padrão."""
     if kind not in ASSET_KINDS:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -62,7 +62,7 @@ async def get_branding_asset(
         "X-Content-Type-Options": "nosniff",
     }
     if asset.mime == "image/svg+xml":
-        # SVG user-provided num endpoint público: nunca executar scripts
+        # SVG enviado pelo usuário em um endpoint público: nunca executar scripts
         headers["Content-Security-Policy"] = "script-src 'none'; sandbox"
 
     if request.headers.get("if-none-match") == etag:

@@ -16,8 +16,8 @@ logger = logging.getLogger(__name__)
 
 
 class UserAdmin(ModelView, model=User):
-    name = "Utilizador"
-    name_plural = "Utilizadores"
+    name = "Usuário"
+    name_plural = "Usuários"
     icon = "fa-solid fa-user"
 
     column_list = [
@@ -86,13 +86,13 @@ class UserAdmin(ModelView, model=User):
         send_activation = data.get("must_change_password", False)
 
         if send_activation:
-            logger.info(f"[UserAdmin] Criando utilizador com ativação por email: {model.email}")
+            logger.info(f"[UserAdmin] Criando usuário com ativação por email: {model.email}")
             model.hashed_password = None
             model.is_verified = False
             request.state.send_activation = True
         else:
             password = AuthService.generate_random_password()
-            logger.info(f"[UserAdmin] Criando utilizador com senha gerada: {model.email}")
+            logger.info(f"[UserAdmin] Criando usuário com senha gerada: {model.email}")
             model.hashed_password = AuthService.hash_password(password)
             model.is_verified = True
             model.must_change_password = False
@@ -120,9 +120,9 @@ class UserAdmin(ModelView, model=User):
             flash_data = json.dumps(
                 {
                     "message": (
-                        "Utilizador não pode ser criado, porque o envio de email está desativado. "
-                        "Defina EMAIL_ENABLED=true para ativar ou crie o utilizador sem a geração de token"
-                        " para gerar password aleatória."
+                        "O usuário não pode ser criado porque o envio de email está desativado. "
+                        "Defina EMAIL_ENABLED=true para ativar ou crie o usuário sem a geração de token"
+                        " para gerar uma senha aleatória."
                     ),
                     "category": "error",
                 }
@@ -144,12 +144,12 @@ class UserAdmin(ModelView, model=User):
 
                 if email_sent:
                     message = (
-                        f"Utilizador criado com sucesso! "
+                        f"Usuário criado com sucesso! "
                         f"Link de ativação enviado para '{model.email}'."
                     )
                 else:
                     message = (
-                        f"Utilizador criado, mas falha ao enviar email "
+                        f"Usuário criado, mas houve falha ao enviar o email "
                         f"de ativação para '{model.email}'."
                     )
             finally:
@@ -159,7 +159,7 @@ class UserAdmin(ModelView, model=User):
         else:
             password = getattr(request.state, "generated_password", None)
             message = (
-                f"Utilizador '{model.email}' criado com sucesso! "
+                f"Usuário '{model.email}' criado com sucesso! "
                 f"Senha gerada: {password}"
             )
             flash_data = json.dumps({"message": message, "category": "success"})
@@ -169,7 +169,7 @@ class UserAdmin(ModelView, model=User):
     @action(
         name="send_activation_email",
         label="Reenviar Link de Ativação",
-        confirmation_message="Enviar novo link de ativação para os utilizadores selecionados?",
+        confirmation_message="Enviar novo link de ativação para os usuários selecionados?",
         add_in_detail=EMAIL_ENABLED,
         add_in_list=EMAIL_ENABLED,
     )
@@ -178,7 +178,7 @@ class UserAdmin(ModelView, model=User):
         if not EMAIL_ENABLED:
             flash_data = json.dumps(
                 {
-                    "message": "Envio de email está desativado. Defina EMAIL_ENABLED=true para ativar.",
+                    "message": "O envio de email está desativado. Defina EMAIL_ENABLED=true para ativar.",
                     "category": "error",
                 }
             )
@@ -208,7 +208,7 @@ class UserAdmin(ModelView, model=User):
                     user = db.query(User).filter(User.id == user_id).first()
 
                     if not user:
-                        logger.warning(f"[UserAdmin] Utilizador {pk} não encontrado")
+                        logger.warning(f"[UserAdmin] Usuário {pk} não encontrado")
                         error_count += 1
                         continue
 
@@ -234,19 +234,19 @@ class UserAdmin(ModelView, model=User):
 
                 except (ValueError, Exception) as e:
                     error_count += 1
-                    logger.error(f"[UserAdmin] Erro ao processar utilizador {pk}: {e}")
+                    logger.error(f"[UserAdmin] Erro ao processar usuário {pk}: {e}")
 
             if success_count > 0 and error_count == 0:
                 flash_data = json.dumps(
                     {
-                        "message": f"Link de ativação enviado para {success_count} utilizador(es)",
+                        "message": f"Link de ativação enviado para {success_count} usuário(s)",
                         "category": "success",
                     }
                 )
             elif success_count > 0 and error_count > 0:
                 flash_data = json.dumps(
                     {
-                        "message": f"Enviado para {success_count}, falhou para {error_count} utilizador(es)",
+                        "message": f"Enviado para {success_count}, falhou para {error_count} usuário(s)",
                         "category": "warning",
                     }
                 )

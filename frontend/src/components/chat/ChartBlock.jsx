@@ -34,12 +34,12 @@ const TOOLTIP_STYLE = {
 };
 const TOOLTIP_LABEL_STYLE = { color: 'var(--foreground)', fontWeight: 600, marginBottom: 4 };
 
-// Se houver muitas categorias no eixo X, inclina os rótulos para não sobreporem.
+// Se houver muitas categorias no eixo X, inclina os rótulos para não se sobreporem.
 const MANY_TICKS = 6;
 
-const nfFull = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 2 });
+const nfFull = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
 
-// Valor completo para o tooltip: "30 067 676,36 R$".
+// Valor completo para o tooltip: "30.067.676,36 R$".
 function fmtFull(v, unit) {
   if (typeof v !== 'number' || !Number.isFinite(v)) return v;
   const s = nfFull.format(v);
@@ -75,7 +75,7 @@ function inferSeries(data, xKey) {
  *
  * Legibilidade garantida para qualquer gráfico: eixo Y compacto (8M/1,2k),
  * todos os rótulos do eixo X (inclinados quando são muitos) e tooltip com o
- * valor completo em pt-PT. Se o JSON estiver incompleto/inválido (ex.: durante
+ * valor completo em pt-BR. Se o JSON estiver incompleto/inválido (ex.: durante
  * o streaming), faz fallback para o bloco de código para não perder conteúdo.
  */
 export function ChartBlock({ children }) {

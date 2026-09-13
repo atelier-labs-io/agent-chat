@@ -1,5 +1,5 @@
 """
-Configuração de email para envio via SMTP
+Configuração de e-mail para envio via SMTP
 
 As variáveis SMTP são lidas diretamente nos módulos que precisam (services/email.py).
 Variáveis de ambiente necessárias:

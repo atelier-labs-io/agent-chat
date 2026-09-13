@@ -84,10 +84,10 @@ async def register_user(user_data: UserCreate, db: Session = Depends(get_db)):
     Registra um novo usuário no sistema.
 
     Comportamento:
-    - **send_activation_email=true**: Cria user sem senha e envia email com link de ativação
+    - **send_activation_email=true**: Cria o usuário sem senha e envia e-mail com link de ativação
       (requer EMAIL_ENABLED=true)
-    - **send_activation_email=false** (default): Se password for enviada, usa-a.
-      Se não for enviada, gera uma senha aleatória e retorna no response.
+    - **send_activation_email=false** (default): Se a senha for enviada, ela é usada.
+      Se não for enviada, gera uma senha aleatória e a retorna na resposta.
     """
     try:
         if user_data.send_activation_email:
@@ -118,12 +118,12 @@ async def register_user(user_data: UserCreate, db: Session = Depends(get_db)):
             return UserCreateResponse(
                 user=UserResponse.from_orm(user),
                 activation_email_sent=email_sent,
-                message="Utilizador criado. Link de ativação enviado por email."
+                message="Usuário criado. Link de ativação enviado por e-mail."
                 if email_sent
-                else "Utilizador criado, mas falha ao enviar email de ativação.",
+                else "Usuário criado, mas houve falha ao enviar o e-mail de ativação.",
             )
 
-        # Sem envio de email — usa password fornecida ou gera uma
+        # Sem envio de e-mail — usa a senha informada ou gera uma
         generated_password = None
         password = user_data.password
         if not password:
@@ -141,9 +141,9 @@ async def register_user(user_data: UserCreate, db: Session = Depends(get_db)):
         return UserCreateResponse(
             user=UserResponse.from_orm(user),
             generated_password=generated_password,
-            message="Utilizador criado com sucesso."
+            message="Usuário criado com sucesso."
             if not generated_password
-            else "Utilizador criado com senha gerada automaticamente.",
+            else "Usuário criado com senha gerada automaticamente.",
         )
 
     except HTTPException:
@@ -255,10 +255,10 @@ async def update_user_profile(
     Atualiza informações do perfil do usuário autenticado
 
     - **first_name**: Novo nome (opcional)
-    - **last_name**: Novo apelido (opcional)
+    - **last_name**: Novo sobrenome (opcional)
     - **email**: Novo email (opcional)
     """
-    # Verificar se email já está em uso (se fornecido)
+    # Verificar se o e-mail já está em uso (se informado)
     if user_update.email and user_update.email != current_user.email:
         existing_user = AuthService.get_user_by_email(db, user_update.email)
         if existing_user:
@@ -267,7 +267,7 @@ async def update_user_profile(
                 detail="Email já está em uso",
             )
 
-    # Atualizar campos fornecidos
+    # Atualizar campos informados
     if user_update.email:
         current_user.email = user_update.email
     if user_update.first_name:
@@ -330,7 +330,7 @@ async def create_admin_session(
     """
     Cria cookie HttpOnly stateless (JWT assinado) para auto-login no painel admin.
     Funciona com múltiplos workers/restarts pois não depende de estado em memória.
-    Também grava a Origin do chat num cookie auxiliar para que o painel saiba
+    Também grava a Origin do chat em um cookie auxiliar para que o painel saiba
     para onde voltar (independente da porta do frontend).
     """
     admin_token = AuthService.create_access_token(
@@ -435,7 +435,7 @@ def build_user_response(user: User, db: Session) -> UserResponse:
     agents = []
     seen_agent_ids = set()
 
-    # Agentes atribuídos diretamente ao utilizador
+    # Agentes atribuídos diretamente ao usuário
     for user_agent in user.user_agents:
         if user_agent.agent and user_agent.agent.is_active:
             seen_agent_ids.add(user_agent.agent.id)
@@ -497,8 +497,8 @@ def build_user_response(user: User, db: Session) -> UserResponse:
 @router.post("/forgot-password")
 async def forgot_password(data: ForgotPassword, db: Session = Depends(get_db)):
     """
-    Envia email de recuperação de senha (endpoint público, sem auth).
-    Retorna sempre sucesso para não revelar se o email existe no sistema.
+    Envia e-mail de recuperação de senha (endpoint público, sem auth).
+    Retorna sempre sucesso para não revelar se o e-mail existe no sistema.
     """
     if not EMAIL_ENABLED:
         raise HTTPException(
@@ -519,7 +519,7 @@ async def forgot_password(data: ForgotPassword, db: Session = Depends(get_db)):
             recovery_link=activation_link,
         )
 
-    return {"message": "Se o email existir no sistema, receberá um link de recuperação."}
+    return {"message": "Se o e-mail existir no sistema, você receberá um link de recuperação."}
 
 
 @router.get("/verify-setup-token", response_model=SetupTokenResponse)
@@ -541,7 +541,7 @@ async def verify_setup_token(token: str, db: Session = Depends(get_db)):
 @router.post("/setup-password")
 async def setup_password(data: SetupPassword, db: Session = Depends(get_db)):
     """
-    Define a palavra-passe do utilizador usando o token de ativação (endpoint público)
+    Define a senha do usuário usando o token de ativação (endpoint público)
     """
     setup_token = PasswordSetupTokenService.validate_token(db, data.token)
     if not setup_token:
@@ -558,4 +558,4 @@ async def setup_password(data: SetupPassword, db: Session = Depends(get_db)):
     PasswordSetupTokenService.invalidate_token(db, setup_token.id)
     db.commit()
 
-    return {"message": "Palavra-passe definida com sucesso"}
+    return {"message": "Senha definida com sucesso"}
