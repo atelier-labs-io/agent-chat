@@ -43,7 +43,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: vars
-        run: echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+        # Tag = commit + número do build: as VITE_* vêm das variáveis do repo, então o mesmo
+        # commit pode gerar uma imagem diferente (ex.: troca de VITE_API_URL).
+        run: echo "sha=${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v6
         with:
           context: .
@@ -80,7 +82,7 @@ jobs:
         env:
           FILE: apps/agent-chat/tags.yaml
         run: |
-          TAG=${GITHUB_SHA::7}
+          TAG=${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}
           yq -i ".image.tag = \"$TAG\" | .components.frontend.image.tag = \"$TAG\"" "$FILE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
