@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo, lazy, Suspense } from 'react';
 import { Send, RefreshCw, AlertCircle, Sparkles, ChevronDown, X, ArrowUp, Bot, Check } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -13,6 +13,8 @@ import LeftSidebar from '@/components/layout/LeftSidebar';
 import ChangePasswordDialog from '@/components/auth/ChangePasswordDialog';
 import LinkPreview from '@/components/chat/LinkPreview';
 import CodeBlock from '@/components/chat/CodeBlock';
+// Lazy: o recharts é pesado e só é preciso quando uma mensagem traz um gráfico.
+const ChartBlock = lazy(() => import('@/components/chat/ChartBlock'));
 import MessageActions from '@/components/chat/MessageActions';
 import ImagePreview from '@/components/chat/ImagePreview';
 import {
@@ -376,7 +378,7 @@ const Chat = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button className="gc-model-pill" style={{ minWidth: 0, maxWidth: '100%' }}>
-                    <Sparkles size={14} style={{ color: 'oklch(0.55 0.05 250)', flexShrink: 0 }} />
+                    <Sparkles size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                     <span style={{ fontWeight: 500, flexShrink: 0 }}>{appName}</span>
                     {selectedAgent?.agent?.name && (
                       <span style={{ color: 'var(--foreground-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>· {selectedAgent.agent.name}</span>
@@ -411,7 +413,7 @@ const Chat = () => {
               </DropdownMenu>
             ) : (
               <div className="gc-model-pill" style={{ minWidth: 0, maxWidth: '100%', cursor: 'default' }}>
-                <Sparkles size={14} style={{ color: 'oklch(0.55 0.05 250)', flexShrink: 0 }} />
+                <Sparkles size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                 <span style={{ fontWeight: 500, flexShrink: 0 }}>{appName}</span>
                 {selectedAgent?.agent?.name && (
                   <span style={{ color: 'var(--foreground-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>· {selectedAgent.agent.name}</span>
@@ -517,6 +519,14 @@ const Chat = () => {
                               code: ({ className, children, ...props }) => {
                                 const match = /language-(\w+)/.exec(className || '');
                                 if (match) {
+                                  const lang = match[1].toLowerCase();
+                                  if (lang === 'recharts' || lang === 'chart') {
+                                    return (
+                                      <Suspense fallback={<div className="gc-chart-block" style={{ height: 280 }} />}>
+                                        <ChartBlock>{children}</ChartBlock>
+                                      </Suspense>
+                                    );
+                                  }
                                   return <CodeBlock language={match[1]}>{children}</CodeBlock>;
                                 }
                                 return (

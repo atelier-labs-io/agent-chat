@@ -9,13 +9,13 @@ import {
 import { apiService, API_BASE_URL } from '@/services/api';
 
 // Defaults estáticos — usados quando não há branding configurado no backend
-import LogoLight from '@/assets/shore.png';
-import LogoDark from '@/assets/shore-white.png';
-import Icon from '@/assets/bot-avatar.svg';
+import LogoLight from '@/assets/logo-light.png';
+import LogoDark from '@/assets/logo-dark.png';
+import Icon from '@/assets/icon.svg';
 
 const DEFAULT_APP_NAME = 'Agent Chat';
-const DEFAULT_FAVICON = '/app-icon.svg';
-const DEFAULT_THEME_COLOR = '#475569';
+const DEFAULT_FAVICON = '/icon.svg';
+const DEFAULT_THEME_COLOR = '#6366f1';
 
 const BrandingContext = createContext(null);
 
@@ -63,6 +63,7 @@ export function BrandingProvider({ children }) {
         const next = {
           appName: data.app_name || null,
           colors: data.colors,
+          logoScale: data.logo_scale || 100,
           css: deriveBrandCss(data.colors?.primary, data.colors?.secondary),
           assets: {
             logo_light: absolute(data.assets?.logo_light),
@@ -95,6 +96,7 @@ export function BrandingProvider({ children }) {
     () => ({
       configured: Boolean(branding),
       appName: branding?.appName || DEFAULT_APP_NAME,
+      logoScale: branding?.logoScale || 100,
       logos: {
         light: branding?.assets?.logo_light || LogoLight,
         dark: branding?.assets?.logo_dark || LogoDark,

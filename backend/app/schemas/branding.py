@@ -20,4 +20,5 @@ class BrandingPublicResponse(BaseModel):
     configured: bool
     app_name: Optional[str] = None
     colors: BrandingColors
+    logo_scale: int = 100
     assets: BrandingAssets

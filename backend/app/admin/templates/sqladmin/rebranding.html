@@ -68,6 +68,17 @@
               <small class="form-hint">Hover dos botões e segundo ponto dos gradientes.</small>
             </div>
 
+            <div class="mb-3">
+              <label class="form-label" for="logo_scale">Tamanho dos logos (%)</label>
+              <input type="number" class="form-control" id="logo_scale" name="logo_scale"
+                     min="50" max="200" step="5" placeholder="100"
+                     value="{{ settings.logo_scale or '' if settings else '' }}">
+              <small class="form-hint">
+                Escala os logos nos vários pontos da app (login, navbar, sidebar).
+                50–200; vazio = 100%. Útil quando a imagem tem muita margem ou fica pequena.
+              </small>
+            </div>
+
             <div class="mb-2">
               <label class="form-label">Pré-visualização</label>
               <div class="d-flex align-items-center gap-2">

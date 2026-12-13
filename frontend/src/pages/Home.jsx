@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Bot, Shield, Zap, MessageSquare, Sparkles, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useBranding } from '@/context/BrandingContext';
+import BrandLogo from '@/components/common/BrandLogo';
 
 
 const CHAT_SCRIPT = [
@@ -78,10 +79,10 @@ const Home = () => {
       {/* Navbar */}
       <nav className="relative z-20 w-full px-6 py-5 border-b border-white/10 overflow-visible">
         <div className="max-w-6xl mx-auto flex items-center justify-center sm:justify-between">
-          <img
-            src={logos.dark}
-            alt={appName}
-            className="h-40 w-auto -my-8"
+          <BrandLogo
+            variant="dark"
+            size={56}
+            className="w-auto max-w-[220px] object-contain"
           />
           <div className="hidden sm:flex items-center gap-4">
             <Link
@@ -153,11 +154,11 @@ const Home = () => {
                 {/* Mock nav bar */}
                 <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-200">
                   <span className="text-sm font-medium text-gray-700">
-                    <img
-                      src={logos.light}
-                      alt={appName}
+                    <BrandLogo
+                      variant="light"
+                      size={40}
                       loading="lazy"
-                      className="h-20 w-auto -my-3"
+                      className="w-auto max-w-[150px] object-contain"
                     />
                   </span>
                   <div className="flex gap-1.5 ml-auto">

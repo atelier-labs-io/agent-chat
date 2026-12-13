@@ -5,6 +5,7 @@ Serviço de envio de emails via SMTP (smtplib)
 import logging
 import os
 import smtplib
+from email.headerregistry import Address
 from email.message import EmailMessage
 
 logger = logging.getLogger(__name__)
@@ -22,10 +23,16 @@ def _send_email(to: str, subject: str, text_body: str) -> bool:
     smtp_user = os.getenv("SMTP_USER", "")
     smtp_password = os.getenv("SMTP_PASSWORD", "")
     use_tls = os.getenv("SMTP_USE_TLS", "true").lower() == "true"
+    from_email = os.getenv("SMTP_FROM_EMAIL", "") or smtp_user
+    from_name = os.getenv("SMTP_FROM_NAME", "")
 
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = smtp_user
+    if from_name:
+        username, _, domain = from_email.partition("@")
+        msg["From"] = Address(from_name, username, domain)
+    else:
+        msg["From"] = from_email
     msg["To"] = to
     msg.set_content(text_body, subtype="plain", charset="utf-8")
 

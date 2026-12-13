@@ -171,7 +171,7 @@ const LeftSidebar = ({
         {/* Header */}
         <div className="gc-sidebar-header">
           <div className="gc-brand">
-            <BrandLogo variant="auto" />
+            <BrandLogo variant="auto" size={72} />
             <button className="gc-icon-btn gc-mobile-toggle" onClick={onToggle}>
               <X size={16} />
             </button>

@@ -95,6 +95,7 @@ class RebrandingView(BaseView):
                 app_name=form.get("app_name"),
                 primary_color=form.get("primary_color"),
                 secondary_color=form.get("secondary_color"),
+                logo_scale=form.get("logo_scale"),
             )
             updated = []
             for kind in ASSET_KINDS:
